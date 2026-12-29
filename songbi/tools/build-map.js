@@ -40,7 +40,8 @@ swap('const dx = pos[i*3] - c.x, dy = pos[i*3+1] - c.y, dz', 'let dy = pos[i*3+1
 swap('if(last.distanceTo(c) < 8) return;', 'if(last.distanceTo(c) < 8 && !window.SONGBI_OPT.treeDirty) return; window.SONGBI_OPT.treeDirty = false;');
 swap('S.pos[i*3] = x; S.pos[i*3+1] = y;', 'list[i].ref = [S.pos, i*3+1, y]; S.pos[i*3] = x; S.pos[i*3+1] = y;');
 swap('const t = tier[i], j = k[t]++;', 'const t = tier[i]; if(t > 2) continue; const j = k[t]++;');
-swap("new THREE.PerspectiveCamera(38, 1, 2, 40000)", "new THREE.PerspectiveCamera(62, 1, .1, 6000)");
+swap("new THREE.PerspectiveCamera(38, 1, 2, 40000)", "new THREE.PerspectiveCamera(62, 1, 2, 6000)");
+swap(", logarithmicDepthBuffer:true}", "}");   // 로그 깊이는 가려진 픽셀까지 모두 그리게 해서 크게 느려진다. 내려다보는 시점이라 필요 없다
 cut('const controls = new THREE.OrbitControls', 'const hemi =', 'const controls = {target: new THREE.Vector3()};\n');
 cut('/* ================= views =================', null, `
 let state = {hour: 18};

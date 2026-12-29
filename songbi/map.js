@@ -9,7 +9,7 @@ const HQ_TOWERS = [377648832, 377648833], HQ_PODIUM = 316290866;
 
 function start(D){
 /* ================= renderer ================= */
-const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance', logarithmicDepthBuffer:true});
+const renderer = new THREE.WebGLRenderer({antialias:true, powerPreference:'high-performance'});
 renderer.setPixelRatio(window.SONGBI_OPT.pr);   // phones: fewer pixels, steadier frame rate
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -18,7 +18,7 @@ stage.prepend(renderer.domElement);
 
 const scene = new THREE.Scene();
 scene.fog = new THREE.Fog(0xcfe3ef, 9000, 24000);
-const camera = new THREE.PerspectiveCamera(62, 1, .1, 6000);
+const camera = new THREE.PerspectiveCamera(62, 1, 2, 6000);
 const controls = {target: new THREE.Vector3()};
 const hemi = new THREE.HemisphereLight(0xe4f0ff, 0x9a8c78, 0.85);
 const sun = new THREE.DirectionalLight(0xfff3e0, 1.3);
