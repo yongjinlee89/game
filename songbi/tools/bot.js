@@ -2,7 +2,7 @@
 (() => { const D = SB.dbg, B = SB.B;
 const near = (k, x, z, r0, r1) => { const G = D.G; for(let t=0;t<160;t++){ const a = Math.random()*6.28, r = r0 + (r1 - r0)*t/160, p = D.cellsAt(B[k], x + Math.cos(a)*r, z + Math.sin(a)*r); if(D.can(D.costOf(k)) && !D.check(k, p)) { G.build = k; const s = D.placeAt({x:p.x, z:p.z}); if(G.build) D.setBuild(null); return s; } } return null; };
 window.BOT = { errs:[],
-  think(){ const G = D.G, C = G.core, n = k => G.structs.filter(s => s.k === k).length, w = G.wave;
+  think(){ const G = D.G, C = G.core; if(BOT.vac !== false) for(const k of ['burst', 'wall', 'hero', 'ammo']) if(D.vacLeft(k) && G.dna >= D.vacCost(k)){ D.buyVac(k); break; } const n = k => G.structs.filter(s => s.k === k).length, w = G.wave;
     for(const s of G.structs.slice()) if(s.dry) D.demolish(s);
     const trees = k => { const T = SB.W.trees.filter(t => !t.dead && Math.hypot(t[0]-C.x, t[1]-C.z) < 60); return T.length ? T[Math.random()*T.length | 0] : [C.x, C.z]; };
     const cap = D.cap(), food = G.structs.reduce((a, s) => a + (s.b.food || 0), 0), need = G.pop*SB.EAT;
