@@ -6,7 +6,7 @@ const store = {get(k, d){ try { return JSON.parse(localStorage.getItem('songbi2_
 const QUAL = {low:{pr:.8, sm:512, tn:20, tm:110, tf:300, shadow:false}, mid:{pr:1.1, sm:2048, tn:55, tm:200, tf:520, shadow:true}, high:{pr:1.6, sm:4096, tn:95, tm:320, tf:900, shadow:true}};
 const opt = {stage:store.get('stage', 0), diff:store.get('diff', 'normal'), qual:store.get('qual', touch ? 'low' : 'mid'), lead:store.get('lead', 'mayor')}, clear = [];
 let S, W, X, G, core3, coreL, boomL, ovl, og, mini, mg, pr = 1, running = false, last = 0, own = null;
-const V = {x:0, z:0, d:85, yaw:.4, tilt:.98, tx:0, tz:0, td:85};              // 카메라
+const V = {x:0, z:0, d:85, yaw:Math.PI, tilt:.98, tx:0, tz:0, td:85};              // 카메라
 const clip = new T.Plane(new T.Vector3(0, -1, 0), SB.CLIP); let cut = true, caps = null;
 const timers = [], later = (t, f) => timers.push({t, f});
 
@@ -20,7 +20,7 @@ function newGame(){
     zs:[], structs:[], folk:[], sold:[], shots:[], nums:[], teams:[], searched:new Set(), queue:[], gates:[], next:null, killsW:0, totalW:0, sel:null, squad:[], build:null, fogK:0, bk:0, tween:null, boss:null,
     tech:new Set(), res:null, fires:[], drop:null, dropT:22, evT:0, goal:null, stat:{}, nMul:1, boost:1, trap:0, wx:'clear', wxN:'clear', rainK:0, minesUsed:[], zones:[], raid:null, terrA:null, allZ:false, cd:{fix:0, shell:0, rally:0, hero:0}, dare:null, dn:null, extra:0, trucks:[], heroRec:null, tal:{}, spW:0, cb:0, cbT:0, sos:null, sosT:0, dna:0, vac:{}, rally:0, aim:null, lostW:0, paths:null, flowN:0};
   G.lead = opt.lead; SB.LEAD[G.lead].f(G); if(G.lead === 'capt') for(const q of [-1, 1]){ const hp = SB.UNIT.rifle.hp*G.perk.sold; G.pop++; G.bonusCap++; G.sold.push({k:'rifle', xp:0, rk:0, x:c.x + q*2, z:c.z + 6, y:0, hp, max:hp, cd:0, ph:0, rot:0, aim:0, path:null, fl:0}); }
-  addHero(); if(crateM){ S.scene.remove(crateM.g); crateM = null; } X.clearDecals(); initZones(); newGoal(); core3.g.position.set(c.x, G.core.y, c.z); core3.g.rotation.y = V.yaw; resetCars(); planNight(); Object.assign(V, {x:c.x, z:c.z, tx:c.x, tz:c.z, d:140, td:66}); S.updateNight(12, 0); A.music(0); select(null); walls(); ui();
+  addHero(); if(crateM){ S.scene.remove(crateM.g); crateM = null; } X.clearDecals(); initZones(); newGoal(); core3.g.position.set(c.x, G.core.y, c.z); V.yaw = Math.PI; core3.g.rotation.y = V.yaw; /* 북쪽(-z)이 화면 위 */ resetCars(); planNight(); Object.assign(V, {x:c.x, z:c.z, tx:c.x, tz:c.z, d:140, td:66}); S.updateNight(12, 0); A.music(0); select(null); walls(); ui();
   tip = 0; toast('송도에서 살아남으세요', '벌목소부터 지어 목재를 모으세요');
 }
 /* ---------- 변이 표본과 타워 연계 ---------- */
