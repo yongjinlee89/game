@@ -39,7 +39,7 @@ const GAMES = [
   {id:'hegemony', n:'패권', d:'예산 비율을 정하면 장관들이 나라를 움직인다. 기술, 외교, 전쟁이 얽힌 현대 국가 경영.', p:'1~6명', c:'#6fb1ff', net:'https://hegemony.onrender.com/'},
   {id:'defence', n:'디팬스', d:'배와 육군을 보내 상대 본부를 부순다. 범선에서 현대까지 시대를 넘기는 공방전.', p:'1~6명', c:'#4fc3c9', net:'https://territory-defense.onrender.com/'},
   {id:'company', n:'경제게임', d:'땅을 사고 공장을 돌리고 주식을 모아 라이벌 회사를 인수하는 실시간 경영 게임.', p:'1~6명', c:'#8fd07a', net:'https://company-tycoon.onrender.com/'},
-  {id:'dalmuti', n:'달무티', d:'회장부터 인턴까지. 손패를 먼저 털면 순위가 올라가는 카드 게임.', p:'1~8명', c:'#d9a06a'},
+  {id:'dalmuti', n:'달무티', d:'회장부터 인턴까지. 손패를 먼저 털면 순위가 올라가는 카드 게임.', p:'1~8명', c:'#d9a06a', net:'https://dalmuti-9s2v.onrender.com/'},
 ];
 const $ = id => document.getElementById(id), say = t => { $('msg').hidden = !t; $('msg').textContent = t || ''; }; let local = {}, busy = false;
 async function play(g){
