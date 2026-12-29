@@ -4,7 +4,7 @@ SB.STAGES = [
   {id:'road', name:'컨벤시아대로', desc:'목재와 고철이 고르지만 사방이 트여 있다.', x:300, z:120},
   {id:'hq', name:'인천타워대로 사거리', desc:'버려진 차가 많아 고철이 넉넉하다. 사방의 큰길로 몰려온다. 상급 코스.', x:2, z:-138},
 ];
-SB.DIFF = {easy:{name:'쉬움', hp:.55, dmg:.7, n:.7}, normal:{name:'보통', hp:1.28, dmg:1.35, n:1.32}, hell:{name:'지옥', hp:1.9, dmg:1.9, n:1.85, mut:2}};
+SB.DIFF = {easy:{name:'쉬움', hp:.55, dmg:.7, n:.7}, normal:{name:'보통', hp:1.28, dmg:1.35, n:1.32}, hell:{name:'지옥', hp:1.82, dmg:1.85, n:1.85, mut:2}};
 SB.GROW = {n:11, late:18, hp:1.8, boss:1.05};  // 밤마다 늘어나는 수, 5밤부터 추가 수, 체력 증가율, 보스 체력 증가율
 SB.START = {wood:170, scrap:110, food:130, pop:9, cap:10};
 SB.DAY = 80; SB.DAY1 = 120;              // 낮의 길이(초)
@@ -45,14 +45,34 @@ SB.SPEC = {
   flame:[{n:'청염', d:'피해 1.9배', m:{dmg:1.9, blue:1}}, {n:'네이팜', d:'사거리 +40%, 바닥에 불이 남는다', m:{range:1.4, fire:1}}],
   water:[{n:'급속 냉각', d:'젖은 적이 거의 얼어붙는다', m:{cold:1}}, {n:'고압 분사', d:'훨씬 세게 밀어낸다', m:{kn:2.3, dmg:4}}],
 };
+SB.TECHG = {build:'🧱 건설', arms:'🔫 무기', life:'🌾 살림', crew:'🪖 사람'};
+/* g 분야, req 먼저 마쳐야 하는 연구, f 마쳤을 때 한 번 하는 일(perk 는 저장된다). f 가 없으면 G.tech 로 확인한다 */
 SB.TECH = {
-  concrete:{n:'강화 콘크리트', d:'모든 벽 내구도 +60%', c:[80,40], t:40, f:G => G.structs.forEach(s => { if(s.b.wall){ s.max *= 1.6; s.hp *= 1.6; } })},
-  saw:{n:'전기 톱', d:'목재와 고철 운반량 +35%', c:[60,60], t:35, f:G => G.perk.gather *= 1.35},
-  ap:{n:'철갑탄', d:'기관총 피해 +35%', c:[40,110], t:45},
-  solar:{n:'고효율 패널', d:'태양광 전력 +50%', c:[40,80], t:35},
-  mine:{n:'지뢰 자동 설치', d:'터진 지뢰가 새벽마다 돌아온다', c:[30,90], t:40},
-  drone:{n:'수리 드론', d:'모든 구조물이 밤에도 천천히 회복', c:[90,110], t:55},
-  camp:{n:'전투 훈련 교범', d:'훈련 시간 절반, 방위대 능력 +30%', c:[50,80], t:40, f:G => G.perk.sold *= 1.3},
+  concrete:{g:'build', n:'강화 콘크리트', d:'모든 벽 내구도 +60%', c:[80,40], t:40, f:G => G.structs.forEach(s => { if(s.b.wall){ s.max *= 1.6; s.hp *= 1.6; } })},
+  mine:{g:'build', n:'지뢰 자동 설치', d:'터진 지뢰가 새벽마다 돌아온다', c:[30,90], t:40},
+  prefab:{g:'build', n:'조립식 자재', d:'건설 비용 -12%', c:[90,60], t:40, f:G => G.perk.cost *= .88},
+  barb:{g:'build', n:'철조망 벽', d:'벽을 때리는 좀비가 피해를 입는다', c:[60,110], t:45, req:['concrete'], f:G => G.perk.thorn += 12},
+  drone:{g:'build', n:'수리 드론', d:'모든 구조물이 밤에도 천천히 회복', c:[90,110], t:55, req:['concrete']},
+  fort:{g:'build', n:'대피소 보강', d:'대피소 최대 내구도 +500, 완전 수리', c:[160,120], t:60, req:['prefab'], f:G => { G.core.max += 500; G.core.hp = G.core.max; }},
+  ap:{g:'arms', n:'철갑탄', d:'기관총 피해 +35%', c:[40,110], t:45},
+  scope:{g:'arms', n:'정밀 조준경', d:'모든 타워 사거리 +10%', c:[50,100], t:45, f:G => G.perk.range *= 1.1},
+  napalm:{g:'arms', n:'끈끈한 연료', d:'화염 타워 피해 +35%', c:[40,100], t:40},
+  coil:{g:'arms', n:'증폭 코일', d:'전격 탑 피해 +20%, 번개가 1마리 더 튄다', c:[40,130], t:50, f:G => G.perk.chain += 1},
+  shell:{g:'arms', n:'대구경 포탄', d:'박격포 피해 +25%, 폭발 범위 +15%', c:[50,140], t:50, req:['ap'], f:G => G.perk.blast *= 1.15},
+  feed:{g:'arms', n:'전동 급탄기', d:'모든 타워 발사 속도 +12%', c:[70,150], t:55, req:['ap'], f:G => G.perk.rate *= 1.12},
+  rail:{g:'arms', n:'초경합금 탄심', d:'모든 타워 피해 +18%', c:[120,220], t:75, req:['scope', 'feed'], f:G => G.perk.tower *= 1.18},
+  saw:{g:'life', n:'전기 톱', d:'목재와 고철 운반량 +35%', c:[60,60], t:35, f:G => G.perk.gather *= 1.35},
+  solar:{g:'life', n:'고효율 패널', d:'태양광 전력 +50%', c:[40,80], t:35},
+  farm:{g:'life', n:'수경 재배', d:'온실 식량 생산 +40%', c:[70,40], t:35, f:G => G.perk.food *= 1.4},
+  notes:{g:'life', n:'연구 일지', d:'이후 연구 속도 +40%', c:[60,70], t:35},
+  bunk:{g:'life', n:'이층 침대', d:'생존자가 지낼 자리 +6', c:[110,40], t:40, req:['farm'], f:G => G.bonusCap += 6},
+  salvage:{g:'life', n:'부품 회수', d:'좀비에게서 얻는 고철 2배', c:[50,90], t:45, req:['saw']},
+  camp:{g:'crew', n:'전투 훈련 교범', d:'훈련 시간 절반, 방위대 능력 +30%', c:[50,80], t:40, f:G => G.perk.sold *= 1.3},
+  medic:{g:'crew', n:'구급 배낭', d:'방위대와 지휘관이 싸우는 중에도 회복', c:[70,70], t:40},
+  radio:{g:'crew', n:'무선 통신망', d:'지휘 기술의 대기 시간 -25%', c:[60,100], t:45},
+  pioneer:{g:'crew', n:'개척 장비', d:'구역 점령 비용 -25%', c:[90,60], t:40, f:G => G.perk.zone *= .75},
+  stage:{g:'crew', n:'고속 충전기', d:'드론쇼 충전 +35%', c:[50,120], t:45, req:['radio'], f:G => G.perk.ult *= 1.35},
+  elite:{g:'crew', n:'정예 부대', d:'방위대와 지휘관의 피해와 체력 +25%', c:[120,170], t:70, req:['camp', 'medic'], f:G => { G.perk.sold *= 1.25; G.sold.forEach(h => { if(!h.civ){ h.max *= 1.25; h.hp *= 1.25; } }); }},
 };
 /* 낮 사건: c 는 비용, f 는 결과를 처리하고 알림 문구를 돌려준다 */
 SB.EVENTS = [
