@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오락실</title>
+<style>
+:root{--bg:#10131a;--ink:#f4f1ea;--mute:#a7adba;--line:#2a303d;--hot:#ffb52e}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;min-height:100dvh}
+main{max-width:1240px;margin:0 auto;padding:clamp(20px,3vw,34px) clamp(16px,4vw,40px) 40px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:12px 32px;flex-wrap:wrap;margin-bottom:20px}
+h1{font-size:clamp(32px,5vw,46px);line-height:1.05;margin:0;font-weight:900;letter-spacing:-.04em}header p{margin:0;color:var(--mute)}
+#games{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.g{display:flex;flex-direction:column;position:relative;background:#181c26;border:1px solid var(--line);border-radius:14px;overflow:hidden;transition:border-color .15s,transform .15s}
+.g:hover,.g:focus-within{border-color:var(--c);transform:translateY(-3px)}
+.shot{aspect-ratio:16/9;overflow:hidden;background:#0b0d12}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform 5s ease-out}.g:hover img{transform:scale(1.07)}
+.t{padding:14px 18px 18px;display:flex;flex-direction:column;flex:1;gap:4px}.t h2{margin:0;font-size:22px;letter-spacing:-.02em;line-height:1.25}
+.t p{margin:0;color:var(--mute);font-size:15px}.f{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:auto;padding-top:10px;font-size:14px}
+.f span{color:var(--c);font-weight:700}
+button.play{all:unset;cursor:pointer}button.play::after{content:"";position:absolute;inset:0}button.play:focus-visible::after{outline:3px solid var(--hot);outline-offset:-3px;border-radius:14px}
+.net{position:relative;z-index:1;color:var(--ink);padding:6px 0;text-underline-offset:4px}.net:hover{color:var(--hot)}
+.g[data-off] .shot{opacity:.45}.g[data-off]{transform:none}
+#msg{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#14171f;font-weight:700;border-radius:10px;padding:12px 20px;max-width:calc(100vw - 32px);text-align:center}#msg[hidden]{display:none}
+@media(max-width:980px){#games{grid-template-columns:1fr 1fr}}@media(max-width:600px){#games{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.g,.shot img{transition:none}.g:hover,.g:hover img{transform:none}}
+</style>
+</head>
+<body>
+<main>
+<header><h1>오락실</h1><p>하고 싶은 게임을 누르세요.</p></header>
+<div id="games"></div>
+</main>
+<div id="msg" role="status" hidden></div>
+<script>
+// url: 게임 주소 / net: 인터넷에 올려 둔 주소 (친구와 함께 할 때)
+const GAMES = [
+  {id:'songbi', n:'송비', d:'송도에 좀비가 몰려온다. 자원을 모아 땅을 넓히고 벽과 타워로 열 밤을 버티는 전략 게임.', p:'혼자', c:'#ff8a4a', url:'songbi/'},
+  {id:'sam', n:'삼국지', d:'황제가 되어 큰 방향만 정한다. 싸움과 내정은 장수들이 알아서 하는 대륙 통일전.', p:'1~5명', c:'#e2b356', net:'https://sam-rts.onrender.com/'},
+  {id:'hegemony', n:'패권', d:'예산 비율을 정하면 장관들이 나라를 움직인다. 기술, 외교, 전쟁이 얽힌 현대 국가 경영.', p:'1~6명', c:'#6fb1ff', net:'https://hegemony.onrender.com/'},
+  {id:'defence', n:'디팬스', d:'배와 육군을 보내 상대 본부를 부순다. 범선에서 현대까지 시대를 넘기는 공방전.', p:'1~6명', c:'#4fc3c9', net:'https://territory-defense.onrender.com/'},
+  {id:'company', n:'경제게임', d:'땅을 사고 공장을 돌리고 주식을 모아 라이벌 회사를 인수하는 실시간 경영 게임.', p:'1~6명', c:'#8fd07a', net:'https://company-tycoon.onrender.com/'},
+  {id:'dalmuti', n:'달무티', d:'회장부터 인턴까지. 손패를 먼저 털면 순위가 올라가는 카드 게임.', p:'1~8명', c:'#d9a06a'},
+];
+const $ = id => document.getElementById(id), say = t => { $('msg').hidden = !t; $('msg').textContent = t || ''; }; let local = {}, busy = false;
+async function play(g){
+  if(busy) return; if(g.url) return location.href = g.url;
+  if(local[g.id]){ busy = true; say(`${g.n} 켜는 중입니다…`); try { const r = await (await fetch('api/launch/' + g.id, {method:'POST', headers:{'x-hub':'1'}})).json(); if(r.ok) return location.href = r.url; } catch(e){} busy = false; if(!g.net) return say(`${g.n} 서버를 켜지 못했습니다. 잠시 뒤 다시 눌러 주세요.`); }
+  if(g.net){ say(`${g.n} 접속 중입니다. 서버가 잠들어 있으면 1분쯤 걸립니다.`); return location.href = g.net; }
+  say(`${g.n}는 아직 인터넷 주소가 없습니다. 이 게임이 있는 컴퓨터에서 열어 주세요.`); }
+for(const g of GAMES){ const e = document.createElement('article'); e.className = 'g'; e.id = g.id; e.style.setProperty('--c', g.c);
+  e.innerHTML = `<div class="shot"><img src="hub/${g.id}.jpg" alt="${g.n} 게임 장면"></div><div class="t"><h2><button class="play">${g.n}</button></h2><p>${g.d}</p><div class="f"><span>${g.p}</span>${g.net ? `<a class="net" href="${g.net}">친구와 인터넷에서 하기</a>` : ''}</div></div>`; e.querySelector('button').onclick = () => play(g); $('games').append(e); }
+fetch('api/games').then(r => r.ok ? r.json() : {}).catch(() => ({})).then(o => { local = o; for(const g of GAMES) $(g.id).toggleAttribute('data-off', !g.url && !g.net && !o[g.id]); });
+addEventListener('pageshow', () => { busy = false; say(''); });
+</script>
+</body>
+</html>

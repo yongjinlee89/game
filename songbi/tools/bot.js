@@ -1,0 +1,28 @@
+/* 점검용: 브라우저 콘솔에서 불러와 게임을 자동 진행시킨다 (게임 페이지에는 포함되지 않음) */
+(() => { const D = SB.dbg, B = SB.B;
+const near = (k, x, z, r0, r1) => { const G = D.G; for(let t=0;t<160;t++){ const a = Math.random()*6.28, r = r0 + (r1 - r0)*t/160, p = D.cellsAt(B[k], x + Math.cos(a)*r, z + Math.sin(a)*r); if(D.can(D.costOf(k)) && !D.check(k, p)) { G.build = k; const s = D.placeAt({x:p.x, z:p.z}); if(G.build) D.setBuild(null); return s; } } return null; };
+window.BOT = { errs:[],
+  think(){ const G = D.G, C = G.core, n = k => G.structs.filter(s => s.k === k).length, w = G.wave;
+    for(const s of G.structs.slice()) if(s.dry) D.demolish(s);
+    const trees = k => { const T = SB.W.trees.filter(t => !t.dead && Math.hypot(t[0]-C.x, t[1]-C.z) < 60); return T.length ? T[Math.random()*T.length | 0] : [C.x, C.z]; };
+    const cap = D.cap(), food = G.structs.reduce((a, s) => a + (s.b.food || 0), 0), need = G.pop*SB.EAT;
+    if(n('lumber') < 1 + (w > 1) + (w > 4)) { const t = trees(); return near('lumber', t[0], t[1], 2, 20); }
+    if(n('scrap') < 1 + (w > 2) && SB.S.cars.some(c => c.left > 0 && Math.hypot(c.x-C.x, c.z-C.z) < 60)) return near('scrap', C.x, C.z, 8, 34); if(food < need*1.15) return near('farm', C.x, C.z, 7, 30);
+    if(cap - G.pop < 3 && n('tent') < 8) return near('tent', C.x, C.z, 7, 30);
+    if(G.mode === 'day' && G.teams.length < 1 && D.idle() >= 2){ const b = SB.S.D.buildings.filter(b => !G.searched.has(b.id) && Math.hypot(b.p[0][0]-C.x, b.p[0][1]-C.z) < 130); if(b.length) D.search(b[Math.random()*b.length | 0]); }
+    if(BOT.zones !== false && G.mode === 'day' && G.left > 35 && (w > 0 || n('gun') > 0) && !G.sold.some(h => h.civ) && G.pop >= 9 && G.food > 50){ const z = G.zones.filter(z => D.front(z) && D.canZ(z)).sort((a, b) => D.guardsOf(a) - D.guardsOf(b))[0]; if(z) return D.claim(z); }
+    if(G.scrap > 160 && G.wood < 80) D.trade('scrap'); if(G.wood > 260 && G.scrap < 60) D.trade('wood');
+    const lab = G.structs.find(s => s.k === 'lab'); if(G.drop && G.mode === 'day' && !G.drop.team) D.takeDrop(); if(w > 2 && !lab && D.power().have - D.power().use >= 2 && D.can(D.costOf('lab'))) return near('lab', C.x, C.z, 8, 30); if(lab && !G.res){ const t = Object.keys(SB.TECH).find(k => !G.tech.has(k) && D.can(SB.TECH[k].c)); if(t) D.study(t); } if(w > 3 && !n('clinic')) return near('clinic', C.x, C.z, 8, 24);
+    const def = ['gun', 'flame', 'gun', 'tesla', 'gun', 'mortar', 'water', 'gun', 'tesla', 'flame', 'mortar']; const k = def[(n('gun') + n('tesla') + n('mortar') + n('flame') + n('water')) % def.length], pw = D.power(); if(B[k].use && pw.have - pw.use < B[k].use) return near('solar', C.x, C.z, 7, 30);
+    if(w > 2 && n('lamp') < 2 && n('gun') > 3 && D.power().have > D.power().use && D.can(D.costOf('lamp'))){ const g = G.structs.filter(s => s.k === 'gun' && !s.lit); if(g.length) return near('lamp', g[0].x, g[0].z, 2, 10); }
+    if(w > 3 && Math.random() < .3){ const u = G.structs.find(s => s.b.range && s.lv < 3); if(u) return D.upgrade(u, 1 + (Math.random()*2 | 0)); }
+    if(D.can(D.costOf(k)) && G.gates.length){ if(BOT.zones !== false && G.raid?.own && Math.random() < .35) return near(k, G.raid.x, G.raid.z, 3, 14); const g = G.gates[Math.random()*G.gates.length | 0], l = Math.hypot(g.x-C.x, g.z-C.z); return near(k, C.x + (g.x-C.x)/l*13, C.z + (g.z-C.z)/l*13, 0, 14); }
+     },
+  // 지휘 기술도 쓰는 사람 흉내 (BOT.skills = true)
+  skill(){ const D = SB.dbg, G = D.G, C = G.core; if(!BOT.skills || G.mode !== 'night') return; const L = G.zs.filter(z => !z.dead && !z.guard && Math.hypot(z.x-C.x, z.z-C.z) < 60); if(L.length > 7 && G.cd.shell <= 0 && G.scrap > 90){ const z = L[Math.random()*L.length | 0]; D.cast('shell', z.x, z.z); }
+    if(L.length > 14 && G.cd.rally <= 0 && G.food > 140) D.cast('rally'); const h = G.structs.filter(s => s.hp < s.max*.5)[0]; if(h && G.cd.fix <= 0 && G.wood > 90) D.cast('fix', h.x, h.z); },
+  run(sec, o = {}){ const dt = 1/30, log = []; let t = 0, k = 0; for(;t < sec; t += dt){ const G = D.G; if(D.open() === 'cards'){ document.getElementById('cardList').children[Math.random()*3 | 0].click(); continue; } if(D.open() === 'event'){ const L = [...document.getElementById('evList').children].filter(b => !b.disabled); L[Math.random()*L.length | 0].click(); continue; } if(D.open()) break; const m = G.mode; if(++k % (this.every || 45) === 0) this.think(); if(k % 30 === 0) this.skill(); D.update(dt); if(G.tween){ const w = G.tween; w.t += dt; if(w.t >= w.d){ G.hour = w.b; G.tween = null; } }
+    if(m !== G.mode) log.push(`${m}>${G.mode} w${G.wave} core${G.core.hp | 0} 목${G.wood | 0} 철${G.scrap | 0} 식${G.food | 0} 인${G.pop | 0}/${D.cap()} 땅${G.zones.filter(z => z.own).length - 1} 구조${G.structs.length} 킬${G.kills}`); if(G.mode === 'over' || G.mode === 'win') break; } return log; } };
+window.TESTINIT = async (stage, diff) => { SB.hold = true; D.opt.stage = stage || 0; D.opt.diff = diff || 'normal'; await D.begin(); return document.getElementById('err').textContent; };
+window.SHOW = n => { for(let i=0;i<(n || 3);i++){ D.update(.016); D.render(.05); } }; window.SKY = () => { for(let i=0;i<10;i++) D.render(.5); }; })();
+window.BALANCE = async (list) => { window.OUT = []; for(const [st, df] of list){ try { await TESTINIT(st, df); const log = [], t = performance.now(); for(let k=0;k<700;k++){ log.push(...BOT.run(5)); await new Promise(r => setTimeout(r, 0)); if(['over', 'win'].includes(SB.dbg.G.mode)) break; } OUT.push({st, df, gates:SB.W.gates.length, ms:performance.now() - t | 0, mode:SB.dbg.G.mode, w:SB.dbg.G.wave, log:log.filter(l => /^night/.test(l))}); } catch(e){ OUT.push({st, df, err:e.stack.slice(0, 400)}); } } OUT.done = 1; };
