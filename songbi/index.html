@@ -50,6 +50,8 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button
 #side .sk{background:linear-gradient(90deg,#1d4a4a var(--f,100%),#0f1a2e var(--f,100%));line-height:1.2;padding:5px 6px}#side .sk b{display:block;font-size:14px}#side .sk span{font-size:11px;font-weight:500;color:#a8d8cf}#side .sk.off{opacity:.62}#side .sk.on{outline:2px solid var(--gold)}
 @media(max-width:820px){#side .sk b{font-size:12.5px}#fore,#goal{font-size:11px;margin-top:4px}#panel{max-height:calc(100dvh - 445px);min-height:120px}#toast{top:330px}}
 @media(max-height:560px) and (orientation:landscape){#panel{max-height:calc(100dvh - 180px)}#cutB,#helpB{display:none}#side .sk span{display:none}}
+#dare{display:block;width:100%;margin-top:8px;text-align:left;border:1px dashed #c9a24a;border-radius:9px;padding:6px 9px;background:rgba(60,46,14,.55);line-height:1.3}#dare b{display:block;font-size:13px;color:var(--gold)}#dare span{font-size:12px}#dare:hover{border-style:solid}#dare[aria-pressed=true]{background:#7a2a12;border:1px solid var(--hot)}#side #heroB{background:linear-gradient(90deg,#6a5212 var(--f,100%),#0f1a2e var(--f,100%));line-height:1.2;padding:5px 6px}#heroB b{display:block;font-size:14px;color:#ffe9a8}#heroB span{font-size:11px;font-weight:500}
+@media(min-width:821px){#side{display:grid;grid-template-columns:96px 96px;width:auto;direction:rtl}#side button{direction:ltr}#ult,#cancel{grid-column:1/-1}}@media(min-width:821px) and (max-width:1130px){#side{bottom:208px}}@media(max-width:820px){#cutB{display:none}#side #heroB,#side #sk_hero{position:fixed;left:8px;width:104px}#side #heroB{top:174px}#side #sk_hero{top:222px}#bossBox{top:286px}#dare{padding:4px 6px}#dare b,#dare span{font-size:11px}}
 </style>
 </head>
 <body>
@@ -58,10 +60,10 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button
   <canvas id="ovl"></canvas>
   <div id="hud" hidden>
     <div id="res"><div><small>목재</small><b id="rWood"></b></div><div><small>고철</small><b id="rScrap"></b></div><div><small>식량 <span id="rFoodD"></span></small><b id="rFood"></b></div><div><small id="rIdle"></small><b id="rPop"></b></div><div><small>남는 전력</small><b id="rPow"></b></div></div>
-    <div id="top"><div class="r"><span id="clock"></span><div id="spd" role="group" aria-label="속도"><button data-sp="0" aria-label="일시 정지">Ⅱ</button><button data-sp="1">1×</button><button data-sp="2">2×</button><button data-sp="4">4×</button></div></div><div id="waveT"></div><div id="fore"></div><div class="bar"><i id="waveB"></i></div><div id="coreBox"><div><span>대피소</span><span id="coreT"></span></div><div class="bar"><i id="coreB"></i></div></div><div id="terrT"></div><div id="goal"></div><button id="go">밤 바로 시작 (Enter)<small id="goB" style="display:block;font-size:12px;font-weight:500"></small></button></div>
+    <div id="top"><div class="r"><span id="clock"></span><div id="spd" role="group" aria-label="속도"><button data-sp="0" aria-label="일시 정지">Ⅱ</button><button data-sp="1">1×</button><button data-sp="2">2×</button><button data-sp="4">4×</button></div></div><div id="waveT"></div><div id="fore"></div><div class="bar"><i id="waveB"></i></div><div id="coreBox"><div><span>대피소</span><span id="coreT"></span></div><div class="bar"><i id="coreB"></i></div></div><div id="terrT"></div><div id="goal"></div><button id="dare" hidden aria-pressed="false"><b id="dareT"></b><span id="dareD"></span></button><button id="go">밤 바로 시작 (Enter)<small id="goB" style="display:block;font-size:12px;font-weight:500"></small></button></div>
     <div id="bossBox" hidden><span id="bossN"></span><div class="bar"><i id="bossB"></i></div></div>
     <canvas id="mini" width="372" height="372"></canvas><div id="panel" hidden></div><div id="builds"></div>
-    <div id="side"><button id="cancel" hidden>취소</button><button id="army" hidden>방위대 전체</button><button class="sk" id="sk_fix" title="고른 곳을 수리 (R)"><b>긴급 수리</b><span id="sk_fix_t"></span></button><button class="sk" id="sk_shell" title="고른 곳을 포격 (T)"><b>포격 요청</b><span id="sk_shell_t"></span></button><button class="sk" id="sk_rally" title="모두 빨리 쏜다 (G)"><b>총공격</b><span id="sk_rally_t"></span></button><button id="ult">드론쇼</button><button id="cutB">건물 단면</button><button id="helpB">도움말</button></div>
+    <div id="side"><button id="cancel" hidden>취소</button><button id="heroB" title="지휘관 고르기 (N)"><b id="heroN"></b><span id="heroT"></span></button><button class="sk" id="sk_hero"><b id="heroS"></b><span id="sk_hero_t"></span></button><button id="army" hidden>방위대 전체</button><button class="sk" id="sk_fix" title="고른 곳을 수리 (R)"><b>긴급 수리</b><span id="sk_fix_t"></span></button><button class="sk" id="sk_shell" title="고른 곳을 포격 (T)"><b>포격 요청</b><span id="sk_shell_t"></span></button><button class="sk" id="sk_rally" title="모두 빨리 쏜다 (G)"><b>총공격</b><span id="sk_rally_t"></span></button><button id="ult">드론쇼</button><button id="cutB">건물 단면</button><button id="helpB">도움말</button></div>
     <div id="toast" role="status"></div><div id="banner"><div id="bK"></div><div id="bT"></div><div id="bS"></div></div>
   </div>
 
@@ -77,20 +79,20 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer}button
   <div class="pan" id="cards" hidden><div class="boxy"><h2>보급 카드</h2><p id="cardSub"></p><div id="cardList"></div></div></div>
   <div class="pan" id="event" hidden><div class="boxy ev"><i id="evI"></i><h2 id="evT"></h2><p id="evS"></p><div id="evList"></div></div></div>
   <div class="pan" id="help" hidden><div class="boxy"><h2>생존 안내</h2><p>열 번의 밤을 버티면 승리합니다. 붉은 점이 오늘 밤 좀비가 나올 곳입니다.</p>
-    <div class="keys"><b>땅 넓히기</b><span>경계 밖 표식을 눌러 개척대 3명을 보낸다. 소굴의 좀비를 치우고 깃발을 세우면 우리 땅이 된다</span><b>구역 보상</b><span>숲, 변전소, 무기고 등 구역마다 다르다. 점령한 땅의 빌딩은 물자를 40% 더 준다</span><b>습격 예고</b><span>3번째 밤부터 좀비가 구역 하나를 노린다. 전초기지가 무너지면 빼앗긴다</span><b>출현 지점</b><span>우리 땅에서는 좀비가 나오지 않는다. 넓힐수록 멀리 밀려난다</span><b>저장</b><span>매일 아침 자동 저장된다. 처음 화면에서 이어한다</span><b>화살표</b><span>좀비가 걸어올 길이다. 벽을 지으면 바로 바뀌고, 빨간 화살표는 부수고 지나갈 곳이다. 노란색은 습격대 (V로 숨기기)</span><b>R / T / G</b><span>긴급 수리, 포격 요청, 총공격</span><b>병과</b><span>막사에서 소총병, 저격병, 의무병을 고른다. 처치가 쌓이면 진급한다</span><b>전초기지 발전</b><span>3레벨에서 요새, 보급 기지, 야전 병원 중 하나를 고른다</span><b>대왕 둥지 👑</b><span>가장 먼 구역 세 곳. 부술 때마다 보스가 약해지고 밤 좀비가 준다. 다시 빼앗기면 효과도 사라진다</span><b>조명탑</b><span>타워 여럿 사이에 세우면 모두 빨라진다. 전력이 모자라면 꺼진다</span><b>벌목소</b><span>주변의 진짜 나무를 벤다. 새벽마다 일부가 다시 자란다</span><b>고철장</b><span>도로에 버려진 차를 뜯는다</span><b>일찍 시작</b><span>밤을 바로 시작하면 남은 시간만큼 자원을 받는다</span><b>자원 교환</b><span>대피소를 누르면 목재와 고철을 맞바꾼다</span><b>빌딩 수색</b><span>실제 건물을 눌러 2명을 보낸다 (낮에만)</span><b>천막집</b><span>자리가 있어야 생존자가 늘어난다</span><b>벽</b><span>끌어서 길게 짓는다. 우리 편은 지나다닌다</span><b>연구소</b><span>기술을 하나씩 연구한다. 전력 2가 필요하다</span><b>특화</b><span>타워 3레벨에서 두 갈래 중 하나를 고른다</span><b>물 + 번개</b><span>물대포에 젖은 적은 번개에 약하다</span><b>보급 상자</b><span>낮에 떨어진다. 누르면 2명이 가져온다</span><b>빈틈</b><span>길을 일부러 남기면 좀비가 그리로 돌아온다</span>
-    <b>WASD</b><span>화면 이동 (오른쪽 버튼 끌기도 가능)</span><b>휠, Q/E</b><span>확대, 회전</span><b>1~0 - = [ ] ; ' \</b><span>건물 선택</span><b>Space</b><span>일시 정지 (멈춘 채로도 건설 가능)</span><b>왼쪽 끌기</b><span>방위대 여럿 선택 (Z 전체)</span><b>오른쪽 클릭</b><span>방위대 이동, 건설 취소</span><b>F</b><span>드론쇼 폭격</span><b>C / H / M</b><span>건물 단면 / 대피소로 / 소리</span></div>
+    <div class="keys"><b>땅 넓히기</b><span>경계 밖 표식을 눌러 개척대 3명을 보낸다. 소굴의 좀비를 치우고 깃발을 세우면 우리 땅이 된다</span><b>지휘관</b><span>곁의 타워가 15% 빨리 쏜다. 쓰러지면 다음 날 아침에 돌아온다</span><b>밤 도전</b><span>낮에 받아들이면 그날 밤이 어려워지고, 버티면 보상을 받는다</span><b>보급 트럭</b><span>점령한 구역마다 하루 한 번 물자가 온다. 전초기지를 강화하면 더 많이 싣는다</span><b>구역 보상</b><span>숲, 변전소, 무기고 등 구역마다 다르다. 점령한 땅의 빌딩은 물자를 40% 더 준다</span><b>습격 예고</b><span>3번째 밤부터 좀비가 구역 하나를 노린다. 전초기지가 무너지면 빼앗긴다</span><b>출현 지점</b><span>우리 땅에서는 좀비가 나오지 않는다. 넓힐수록 멀리 밀려난다</span><b>저장</b><span>매일 아침 자동 저장된다. 처음 화면에서 이어한다</span><b>화살표</b><span>좀비가 걸어올 길이다. 벽을 지으면 바로 바뀌고, 빨간 화살표는 부수고 지나갈 곳이다. 노란색은 습격대 (V로 숨기기)</span><b>R / T / G</b><span>긴급 수리, 포격 요청, 총공격</span><b>병과</b><span>막사에서 소총병, 저격병, 의무병을 고른다. 처치가 쌓이면 진급한다</span><b>전초기지 발전</b><span>3레벨에서 요새, 보급 기지, 야전 병원 중 하나를 고른다</span><b>대왕 둥지 👑</b><span>가장 먼 구역 세 곳. 부술 때마다 보스가 약해지고 밤 좀비가 준다. 다시 빼앗기면 효과도 사라진다</span><b>조명탑</b><span>타워 여럿 사이에 세우면 모두 빨라진다. 전력이 모자라면 꺼진다</span><b>벌목소</b><span>주변의 진짜 나무를 벤다. 새벽마다 일부가 다시 자란다</span><b>고철장</b><span>도로에 버려진 차를 뜯는다</span><b>일찍 시작</b><span>밤을 바로 시작하면 남은 시간만큼 자원을 받는다</span><b>자원 교환</b><span>대피소를 누르면 목재와 고철을 맞바꾼다</span><b>빌딩 수색</b><span>실제 건물을 눌러 2명을 보낸다 (낮에만)</span><b>천막집</b><span>자리가 있어야 생존자가 늘어난다</span><b>벽</b><span>끌어서 길게 짓는다. 우리 편은 지나다닌다</span><b>연구소</b><span>기술을 하나씩 연구한다. 전력 2가 필요하다</span><b>특화</b><span>타워 3레벨에서 두 갈래 중 하나를 고른다</span><b>물 + 번개</b><span>물대포에 젖은 적은 번개에 약하다</span><b>보급 상자</b><span>낮에 떨어진다. 누르면 2명이 가져온다</span><b>빈틈</b><span>길을 일부러 남기면 좀비가 그리로 돌아온다</span>
+    <b>WASD</b><span>화면 이동 (오른쪽 버튼 끌기도 가능)</span><b>휠, Q/E</b><span>확대, 회전</span><b>1~0 - = [ ] ; ' \</b><span>건물 선택</span><b>Space</b><span>일시 정지 (멈춘 채로도 건설 가능)</span><b>왼쪽 끌기</b><span>방위대 여럿 선택 (Z 전체)</span><b>N / B</b><span>지휘관 고르기 / 고유 기술</span><b>오른쪽 클릭</b><span>방위대 이동, 건설 취소</span><b>F</b><span>드론쇼 폭격</span><b>C / H / M</b><span>건물 단면 / 대피소로 / 소리</span></div>
     <div class="vols"><label>음악 <input type="range" min="0" max="100" data-vol="mus"></label><label>효과음 <input type="range" min="0" max="100" data-vol="sfx"></label></div><div class="acts"><button class="big" id="helpX">돌아가기</button><button class="sub" id="quit">처음 화면</button></div></div></div>
   <div class="pan" id="end" hidden><div class="boxy"><h2 id="endT"></h2><p id="endS"></p><div id="endStats"></div><div class="acts"><button class="big" id="again">다시 도전</button><button class="big" id="endless" hidden>무한 모드로 계속</button><button class="sub" id="toMenu">처음 화면</button></div></div></div>
 </div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-<script src="songdo-data.js"></script>
-<script src="map.js"></script>
-<script src="js/world.js"></script>
-<script src="js/audio.js"></script>
-<script src="js/gfx.js"></script>
-<script src="js/defs.js"></script>
-<script src="js/zones.js"></script>
-<script src="js/post.js"></script>
-<script src="js/game.js"></script>
+<script src="songdo-data.js?v=3"></script>
+<script src="map.js?v=3"></script>
+<script src="js/world.js?v=3"></script>
+<script src="js/audio.js?v=3"></script>
+<script src="js/gfx.js?v=3"></script>
+<script src="js/defs.js?v=3"></script>
+<script src="js/zones.js?v=3"></script>
+<script src="js/post.js?v=3"></script>
+<script src="js/game.js?v=3"></script>
 </body>
 </html>
