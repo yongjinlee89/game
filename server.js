@@ -15,7 +15,7 @@ async function launch(g){
   if(await ping(g)) return true;
   if(!g.proc){ const p = g.proc = spawn(process.execPath, ['-r', path.join(ROOT, 'child.js'), g.main], {cwd:where(g), env:{...process.env, PORT:String(g.port)}, stdio:['pipe', 'ignore', 'ignore'], windowsHide:true}); p.on('exit', () => { g.proc = null; }); p.on('error', () => { g.proc = null; }); }
   for(let i=0;i<40;i++){ await new Promise(r => setTimeout(r, 250)); if(await ping(g)) return true; if(!g.proc) return false; } return false; }
-const TYPE = {'.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json', '.jpg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml'};
+const TYPE = {'.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json', '.jpg':'image/jpeg', '.png':'image/png', '.webp':'image/webp', '.svg':'image/svg+xml'};
 const OPEN = /^\/(index\.html|hub\/[\w.-]+|(songbi|songdo|ship|wing|sky|route)\/.*)?$/;      // 이 밖의 파일은 보여 주지 않는다
 http.createServer(async (q, r) => {
   const send = (c, b, t = 'text/plain; charset=utf-8', h = {}) => { r.writeHead(c, {'Content-Type':t, 'Cache-Control':'no-cache', ...h}); r.end(b); }, json = (c, o) => send(c, JSON.stringify(o), TYPE['.json']);

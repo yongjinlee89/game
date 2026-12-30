@@ -60,12 +60,17 @@ node server.js     # http://localhost:7890
 - 조종은 한 대와 같습니다. 마우스나 화살표가 조종간, W와 S가 추력, T가 자동 조종(먼 길을 여섯 배 빠르게)입니다. 착륙과 물 뜨기는 자동 조종이 손을 떼고 직접 합니다.
 - 숫자와 글은 `sky/js/air.js`, 규칙은 `flight.js`(화면 없이 node로도 돌아감), 공항·도시·명소의 자리는 `korea.js`, 땅의 높이는 `land.js`에 있습니다. 모양은 비행기 `liner.js`, 도시와 공항 `city.js`, 이름난 시설 `marks.js`, 고속도로 `roads.js`, 땅·바다·하늘 `world.js`, 화면 `skyview.js`입니다. `ship/js`의 `kit`과 `audio`를 함께 씁니다.
 - 땅은 실제의 10분의 1 크기이고 높이는 조금 과장했습니다. `sky/data/height.png`가 높이, `cover.png`가 도시·마을·논밭·숲·물의 자리입니다(한 점이 실제 247m). 둘 다 `sky/tools/map/`의 `get.js`, `merge.js`, `cover.js`, `build.js`를 차례로 돌려 만든 것이라 직접 고치지 않습니다. `cover.js`에는 ESA WorldCover 2021 v200의 `Map.tif` 여섯 장(N33E123, N33E126, N33E129, N36E123, N36E126, N36E129, 모두 179MB, `https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/`)이 필요합니다.
+- 이름표: 시·군·읍은 `korea.js`의 `K.CITY`(모든 시와 군, 인구 0은 읍과 새 도시), 큰 회사는 `marks.js`의 `LIST`(공장 모양이 있는 곳. 끝의 두 값이 모양과 색)와 `X.FIRMS`(이름만)에 있습니다. 공장 둘레는 `city.js`의 `indu`가 공장 지대로 바꿉니다. 회사 이름과 상표는 각 회사의 것이고 이 게임과 관계가 없습니다.
 - 도시와 논밭의 자리는 실제이지만 건물 하나하나와 시골길은 만들어 낸 것입니다. 자료를 새로 만들면 `play.js`의 `VER`도 올립니다.
 - 땅이 실제의 1/10이라 건물, 길, 차도 줄여 그립니다. 비율은 `korea.js`의 `K.SC`(건물과 길), `K.MS`(이름난 건물과 다리), `K.TS`(나무)입니다.
 - 도시는 24m 구획(설계 치수로 72m)마다 용도(아파트, 사무실, 집, 학교, 공원, 공장)를 정합니다. 땅바닥 그림(`world.js`의 `cityG`)과 건물(`city.js`의 `gen`)이 같은 난수를 쓰므로 한쪽을 고치면 다른 쪽도 맞춥니다.
+- 시골 마을의 집, 마당, 골목, 시골길은 휘어진 바둑판 하나로 정합니다. 집을 세우는 `city.js`의 `vil`·`rural`과 바닥을 칠하는 `world.js`의 `vil`·`rural`이 같은 셈이라 한쪽을 고치면 다른 쪽도 고쳐야 합니다.
+- 땅·건물·나무의 사진 자료는 `sky/data/`의 `photo.webp`(위성 사진에서 산그늘을 뺀 바탕색), `ground.webp`(모래·풀·흙·바위·벽·지붕 등 27칸의 색), `detail.webp`(같은 칸의 기울기와 유리 자리), `leaf.webp`(잎 송이와 솔가지)입니다. `sky/tools/map/photo.py`와 `tex.py`로 만들고(numpy, Pillow 필요, 원본은 저장소에 없음), 읽어 쓰는 쪽은 `sky/js/photo.js`입니다. 바다 물결은 받는 파일 없이 `photo.js`가 계산합니다. 화질 낮음은 `photo.webp`와 `ground.webp`만 받습니다.
 - 점검: `node sky/tools/bot.js 1 1`(난이도, 씨앗)은 자동 조종으로 모든 일감을, `node sky/tools/keys.js 1`은 자판만 누르는 사람처럼 모든 공항에 내려 봅니다. `sky/tools/try.js`는 브라우저에서 원하는 곳과 날씨를 찍어 보는 도구입니다.
 - 스크립트를 고치면 `sky/index.html`의 `?v=` 숫자를 올립니다. 주소에 `?slot=이름`을 붙이면 저장 칸을 따로 씁니다.
-- 토지 자료: © ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. CC BY 4.0(https://creativecommons.org/licenses/by/4.0/), 게임에 맞게 줄이고 고쳤습니다.
+- 회사 자리: © OpenStreetMap contributors(https://www.openstreetmap.org/copyright)에서 찾아 맞췄습니다.
+- 토지 자료와 땅의 위성 사진(Sentinel-2 합성): © ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. CC BY 4.0(https://creativecommons.org/licenses/by/4.0/), 게임에 맞게 줄이고 고쳤습니다.
+- 땅과 벽의 사진 질감: Poly Haven(https://polyhaven.com), ambientCG(https://ambientcg.com). 둘 다 CC0입니다.
 - 지형 자료: SRTM data courtesy of the U.S. Geological Survey. GMTED2010 data courtesy of the U.S. Geological Survey. ETOPO1: DOC/NOAA/NESDIS/NCEI > National Centers for Environmental Information, NESDIS, NOAA, U.S. Department of Commerce. Terrain Tiles was accessed on 2026-12-30 from https://registry.opendata.aws/terrain-tiles.
 
 ## 뱃길
