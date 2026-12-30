@@ -3611,7 +3611,7 @@ const hqC = (() => { const ps = towersB.flatMap(b => b.p); return ps.length ? ne
 let state = {hour: 18};
 window.SONGDO = {D, scene, camera, renderer, hemi, sun, sunDir, state, stage, labels, cars, peds, trees, NIGHT, MOUNDS, VEH, FOLK, EVENTS, headMat,
   roadPaths, walkPaths, roadW, sidewalkOff, isMinor, at, pip, bbox, inBuilding, inWater, groundH, mergeAll, paintGeo, tubeGeo, canvasTex, flat, envTex,
-  resetLanes(){ laneBuckets.clear(); busCount = 0; }, spawnCar, drawCars, spawnPed, stepPeds, drawPeds, updateLamps, updateTrees: c => updateTrees(c), updateNight, stepBoats,
+  resetLanes(){ laneBuckets.clear(); busCount = 0; }, spawnCar, stepCars, stepParking, drawCars, spawnPed, stepPeds, drawPeds, updateLamps, updateTrees: c => updateTrees(c), updateNight, stepBoats,
   setHour(h){ state.hour = h; lastSkyH = -1; applyTime(h); }, waves(t){ waveA.offset.set(t*.011, t*.007); waveB.offset.set(-t*.006, t*.009); }};
 }
 window.startSongdo = () => { start(window.SONGDO_DATA); return window.SONGDO; };

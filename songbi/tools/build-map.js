@@ -1,4 +1,5 @@
 /* 디오라마 프로젝트(검증한 커밋 REV)에서 게임용 맵을 뽑아낸다.
+   결과 2: ../songdo/songdo-data.js (송도 전체 지도 데이터)
    사용: node tools/build-map.js [디오라마 폴더]
    결과: map.js (맵 엔진), songdo-data.js (센트럴파크 일대 지도 데이터) */
 const fs = require('fs'), path = require('path'), {execFileSync} = require('child_process');
@@ -9,6 +10,7 @@ const show = f => execFileSync('git', ['-C', SRC, 'show', REV + ':' + f], {maxBu
 /* ---------- data: keep only what lies within R metres of the play area ---------- */
 const C = [200, -110], R = 1050;
 const D = JSON.parse(show('data/songdo.json'));
+const FULL = path.join(OUT, '..', 'songdo'); if(fs.existsSync(FULL)) fs.writeFileSync(path.join(FULL, 'songdo-data.js'), 'window.SONGDO_DATA = ' + JSON.stringify(D) + ';\n');   // 송도 재벌은 송도 전체를 쓴다
 const near = (x, z, r = R) => Math.hypot(x - C[0], z - C[1]) < r;
 const any = (p, r) => p.some(q => near(q[0], q[1], r));
 D.buildings = D.buildings.filter(b => any(b.p, R));
@@ -47,7 +49,7 @@ cut('/* ================= views =================', null, `
 let state = {hour: 18};
 window.SONGDO = {D, scene, camera, renderer, hemi, sun, sunDir, state, stage, labels, cars, peds, trees, NIGHT, MOUNDS, VEH, FOLK, EVENTS, headMat,
   roadPaths, walkPaths, roadW, sidewalkOff, isMinor, at, pip, bbox, inBuilding, inWater, groundH, mergeAll, paintGeo, tubeGeo, canvasTex, flat, envTex,
-  resetLanes(){ laneBuckets.clear(); busCount = 0; }, spawnCar, drawCars, spawnPed, stepPeds, drawPeds, updateLamps, updateTrees: c => updateTrees(c), updateNight, stepBoats,
+  resetLanes(){ laneBuckets.clear(); busCount = 0; }, spawnCar, stepCars, stepParking, drawCars, spawnPed, stepPeds, drawPeds, updateLamps, updateTrees: c => updateTrees(c), updateNight, stepBoats,
   setHour(h){ state.hour = h; lastSkyH = -1; applyTime(h); }, waves(t){ waveA.offset.set(t*.011, t*.007); waveB.offset.set(-t*.006, t*.009); }};
 }
 window.startSongdo = () => { start(window.SONGDO_DATA); return window.SONGDO; };

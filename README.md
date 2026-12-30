@@ -1,6 +1,6 @@
 # 오락실
 
-만든 게임을 한 화면에서 고르는 첫 화면과, 좀비 전략 게임 **송비**가 들어 있습니다.
+만든 게임을 한 화면에서 고르는 첫 화면과, 좀비 전략 게임 **송비**, 경영 게임 **송도 재벌**이 들어 있습니다.
 
 ## 실행
 
@@ -10,7 +10,7 @@
 node server.js     # http://localhost:7890
 ```
 
-- **송비**는 이 저장소 안(`songbi/`)에 있어 바로 열립니다.
+- **송비**(`songbi/`)와 **송도 재벌**(`songdo/`)은 이 저장소 안에 있어 바로 열립니다.
 - **삼국지, 패권, 디팬스, 경제게임, 달무티**는 각자 저장소가 따로 있습니다. 이 폴더 옆에 `sam`, `패권`, `디팬스`, `컴퍼니`, `달무티` 폴더가 있고 `npm install`이 되어 있으면, 카드를 누를 때 그 게임 서버를 자동으로 켭니다.
 - 폴더가 없으면 인터넷에 배포된 주소로 이동합니다.
 
@@ -25,3 +25,10 @@ node server.js     # http://localhost:7890
 - 밸런스 숫자는 `songbi/js/defs.js`에 모여 있습니다.
 - 지도는 `songbi/tools/build-map.js`가 만듭니다. `map.js`는 직접 고치지 않습니다.
 - 지도 데이터 © OpenStreetMap contributors
+
+## 송도 재벌
+
+- 숫자와 글은 `songdo/js/defs.js`, 돈 계산은 `songdo/js/sim.js`(화면 없이 node로도 돌아감)에 있습니다.
+- 지도 엔진은 `songbi/map.js`를 같이 씁니다. 지도 데이터 `songdo/songdo-data.js`는 송도 전체이고 `songbi/tools/build-map.js`가 함께 만듭니다.
+- 점검: `node songdo/tools/check.js`(공짜 돈이 생기는지), `node songdo/tools/bot.js 8`(성향별 자동 플레이), `node songdo/tools/tune.js`(업종별 자리 수익)
+- 주소에 `?slot=이름`을 붙이면 저장 칸을 따로 씁니다.
