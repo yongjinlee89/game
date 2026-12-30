@@ -1,0 +1,3 @@
+/* 1. 고도 조각 121장(약 12MB)을 내려받는다: node sky/tools/map/get.js [받을 폴더] */
+const fs=require('fs'),dir=process.argv[2]||require('os').tmpdir()+'/sky_dem',z=9,L=[];for(let x=433;x<=443;x++)for(let y=196;y<=206;y++)L.push([x,y]);
+fs.mkdirSync(dir,{recursive:true});(async()=>{let n=0,b=0;const q=L.slice();await Promise.all(Array.from({length:8},async()=>{while(q.length){const [x,y]=q.pop(),r=await fetch(`https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`);if(!r.ok)throw new Error(r.status+' '+x+' '+y);const d=Buffer.from(await r.arrayBuffer());if(d.readUInt32BE(0)!==0x89504e47)throw new Error('png 아님 '+x+' '+y);fs.writeFileSync(`${dir}/${x}_${y}.png`,d);n++;b+=d.length}}));console.log('받음',n,(b/1e6).toFixed(1)+'MB')})();

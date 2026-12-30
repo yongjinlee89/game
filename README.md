@@ -1,6 +1,6 @@
 # 오락실
 
-만든 게임을 한 화면에서 고르는 첫 화면과, 좀비 전략 게임 **송비**, 경영 게임 **송도 재벌**, 해전 게임 **한 척**, 공중전 게임 **한 대**가 들어 있습니다.
+만든 게임을 한 화면에서 고르는 첫 화면과, 좀비 전략 게임 **송비**, 경영 게임 **송도 재벌**, 해전 게임 **한 척**, 공중전 게임 **한 대**, 비행 시뮬레이터 **하늘길**, 운송 회사 경영 **뱃길**이 들어 있습니다.
 
 ## 실행
 
@@ -10,7 +10,7 @@
 node server.js     # http://localhost:7890
 ```
 
-- **송비**(`songbi/`), **송도 재벌**(`songdo/`), **한 척**(`ship/`), **한 대**(`wing/`)는 이 저장소 안에 있어 바로 열립니다.
+- **송비**(`songbi/`), **송도 재벌**(`songdo/`), **한 척**(`ship/`), **한 대**(`wing/`), **하늘길**(`sky/`), **뱃길**(`route/`)은 이 저장소 안에 있어 바로 열립니다.
 - **삼국지, 패권, 디팬스, 경제게임, 달무티**는 각자 저장소가 따로 있습니다. 이 폴더 옆에 `sam`, `패권`, `디팬스`, `컴퍼니`, `달무티` 폴더가 있고 `npm install`이 되어 있으면, 카드를 누를 때 그 게임 서버를 자동으로 켭니다.
 - 폴더가 없으면 인터넷에 배포된 주소로 이동합니다.
 
@@ -53,3 +53,26 @@ node server.js     # http://localhost:7890
 - 숫자와 글은 `wing/js/air.js`, 규칙은 `wing/js/fly.js`(화면 없이 node로도 돌아감), 비행기와 두목의 모양은 `craft.js`, 하늘에서 보는 화면은 `wview.js`, 조작과 정비소는 `play.js`에 있습니다.
 - 점검: `node wing/tools/bot.js 1 .7 1`(난이도, 솜씨, 씨앗)은 봇이 처음부터 끝까지 날아 봅니다. 앞에 `KEYS=1`을 붙이면 키보드로 누르듯 조종하고, `FULL=1`을 붙이면 전속을 계속 누릅니다. 여러 번 한꺼번에 돌리려면 `sh wing/tools/runs.sh "1 .7 1" "2 .8 4"`, 한 단계만 열두 번 돌리려면 `node wing/tools/one.js 8`입니다. `try.js`는 브라우저에서 화면까지 함께 돌려 보는 도구, `look.js`는 비행기 모양을 한 장에 모아 보는 도구입니다.
 - 주소에 `?slot=이름`을 붙이면 저장 칸을 따로 씁니다.
+
+## 하늘길
+
+- 실제 지형으로 만든 대한민국 위를 나는 비행 시뮬레이터입니다. 일감 마흔 개(손님, 짐, 유람, 산불)를 받아 직접 뜨고 내리고, 번 돈으로 비행기 여덟 대를 바꿔 탑니다. 싸움은 없습니다.
+- 조종은 한 대와 같습니다. 마우스나 화살표가 조종간, W와 S가 추력, T가 자동 조종(먼 길을 여섯 배 빠르게)입니다. 착륙과 물 뜨기는 자동 조종이 손을 떼고 직접 합니다.
+- 숫자와 글은 `sky/js/air.js`, 규칙은 `flight.js`(화면 없이 node로도 돌아감), 공항·도시·명소의 자리는 `korea.js`, 땅의 높이는 `land.js`에 있습니다. 모양은 비행기 `liner.js`, 도시와 공항 `city.js`, 이름난 시설 `marks.js`, 고속도로 `roads.js`, 땅·바다·하늘 `world.js`, 화면 `skyview.js`입니다. `ship/js`의 `kit`과 `audio`를 함께 씁니다.
+- 땅은 실제의 10분의 1 크기이고 높이는 조금 과장했습니다. `sky/data/height.png`가 높이, `cover.png`가 도시·마을·논밭·숲·물의 자리입니다(한 점이 실제 247m). 둘 다 `sky/tools/map/`의 `get.js`, `merge.js`, `cover.js`, `build.js`를 차례로 돌려 만든 것이라 직접 고치지 않습니다. `cover.js`에는 ESA WorldCover 2021 v200의 `Map.tif` 여섯 장(N33E123, N33E126, N33E129, N36E123, N36E126, N36E129, 모두 179MB, `https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/`)이 필요합니다.
+- 도시와 논밭의 자리는 실제이지만 건물 하나하나와 시골길은 만들어 낸 것입니다. 자료를 새로 만들면 `play.js`의 `VER`도 올립니다.
+- 땅이 실제의 1/10이라 건물, 길, 차도 줄여 그립니다. 비율은 `korea.js`의 `K.SC`(건물과 길), `K.MS`(이름난 건물과 다리), `K.TS`(나무)입니다.
+- 도시는 24m 구획(설계 치수로 72m)마다 용도(아파트, 사무실, 집, 학교, 공원, 공장)를 정합니다. 땅바닥 그림(`world.js`의 `cityG`)과 건물(`city.js`의 `gen`)이 같은 난수를 쓰므로 한쪽을 고치면 다른 쪽도 맞춥니다.
+- 점검: `node sky/tools/bot.js 1 1`(난이도, 씨앗)은 자동 조종으로 모든 일감을, `node sky/tools/keys.js 1`은 자판만 누르는 사람처럼 모든 공항에 내려 봅니다. `sky/tools/try.js`는 브라우저에서 원하는 곳과 날씨를 찍어 보는 도구입니다.
+- 스크립트를 고치면 `sky/index.html`의 `?v=` 숫자를 올립니다. 주소에 `?slot=이름`을 붙이면 저장 칸을 따로 씁니다.
+- 토지 자료: © ESA WorldCover project / Contains modified Copernicus Sentinel data (2021) processed by ESA WorldCover consortium. CC BY 4.0(https://creativecommons.org/licenses/by/4.0/), 게임에 맞게 줄이고 고쳤습니다.
+- 지형 자료: SRTM data courtesy of the U.S. Geological Survey. GMTED2010 data courtesy of the U.S. Geological Survey. ETOPO1: DOC/NOAA/NESDIS/NCEI > National Centers for Environmental Information, NESDIS, NOAA, U.S. Department of Commerce. Terrain Tiles was accessed on 2026-12-30 from https://registry.opendata.aws/terrain-tiles.
+
+## 뱃길
+
+- 섬 스물여덟 곳을 뱃길과 하늘길로 이어 도시로 키우는 경영 시뮬레이션입니다. 배와 비행기는 알아서 오가고, 하는 일은 길을 잇고 배를 늘리고 부두와 비행장을 넓히는 것입니다. 쓰는 것은 돈 하나입니다. 끝까지 두 시간 안팎입니다.
+- 섬마다 나는 물건이 하나씩(곡식, 목재, 광석, 생선) 있고, 여러 물건이 들어오는 섬이 빨리 큽니다. 손님은 갈아타며 가고, 길이 막히면 돌아가거나 나서지 않습니다.
+- 숫자와 글은 `route/js/defs.js`, 규칙은 `sim.js`(화면 없이 node로도 돌아감), 지도와 뱃길 찾기는 `rmap.js`, 마을·부두·비행장 모양은 `town.js`, 화면은 `rview.js`, 조작은 `play.js`에 있습니다. 바다·배·소리는 `ship/js`, 비행기는 `sky/js/liner.js`를 같이 쓰므로, 그 파일을 고치면 이 게임도 확인합니다.
+- 섬이 보는 쪽과 비행장이 놓이는 쪽(`defs.js`의 `ISLES` 끝 두 값)은 서로 겹치지 않게 골라 둔 것입니다. 섬을 옮기면 앞바다가 다른 섬을 깎지 않는지 확인합니다.
+- 점검: `node route/tools/bot.js 1 140 good -v`(씨앗, 몇 분, 성향 good·lazy·rush·mgr)는 자동으로 회사를 굴려 시대와 목표가 열리는 시각을 보여 줍니다.
+- 스크립트를 고치면 `route/index.html`의 `?v=` 숫자를 올립니다. 주소에 `?slot=이름`을 붙이면 저장 칸을 따로 씁니다.
