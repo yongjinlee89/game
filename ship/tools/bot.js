@@ -9,13 +9,12 @@ function play(seed, strat = 'mix', mins = 120, diff = 1){
       S.ports.forEach((p, i) => { if(p.own && !nov){ if(p.fac < 4) add(X.facCost(i, p.fac), () => g.facUp(i), 1.1); if(i && p.bat < 4) add(X.batCost(i, p.bat), () => g.batUp(i), .5); } });
       if(N && N.era <= S.era){ if(S.cash >= N.cost){ g.hullUp(); log.hull.push([N.n, +(S.t/60).toFixed(1)]); continue; } if(S.cash > N.cost*.45 && !nov) return N.cost; }
       if(!L.length) return N && N.era <= S.era ? N.cost : 1e18; L.sort((a, b) => a.s - b.s); const b = L[0]; if(b.c > S.cash) return b.c; if(!b.f()) return 1e18; log.buys++; } return 1e18; };
-  let want = X.fitCost(1);
   while(S.t < mins*60 && !(S.won && !process.env.ON)){
     if(g.t >= next){ next = g.t + (nov ? .9 : .3); const me = g.me; input.boost = false;
       if(g.over){ log.dead++; log.deadAt.push(+(S.t/60).toFixed(1)); for(let k=0;k<30;k++) g.step(dt, {}); g.revive(); mode = 'port'; continue; }
       while(S.pick){ const o = S.offer; g.pick(o[nov ? R()*o.length | 0 : Math.max(0, o.findIndex(k => 'load dmg hp crit fire'.includes(k)))]); }
-      const d = g.dock(), low = me.hp < me.max*(nov ? .22 : .42); if(d >= 0 && g.t - me.hit > 2) want = shop();
-      if(mode === 'port'){ if(d >= 0 && me.hp > me.max*.95){ mode = 'fight'; } } else if(low || S.cash >= want*(nov ? 2.5 : 1.6)) mode = 'port';
+      const d = g.dock(), low = me.hp < me.max*(nov ? .22 : .42); if(g.t > (g.shopT || 0)){ g.shopT = g.t + (nov ? 20 : 5); shop(); }      // 강화는 바다 위에서도 된다. 초보는 가끔만 연다
+      if(mode === 'port'){ if(d >= 0 && me.hp > me.max*.95){ mode = 'fight'; } } else if(low) mode = 'port';
       if(mode === 'port'){ let b = null, bd = 1e9; M.ports.forEach((p, i) => { const e = Math.hypot(p.x - me.x, p.z - me.z); if(S.ports[i].own && e < bd){ bd = e; b = p; } }); input = {to:{x:b.x + b.dx*24, z:b.z + b.dz*24}}; if(low && g.t - me.hit < 3) input.boost = true; continue; }
       const need = M.ports.find(p => !S.ports[p.i].own), siege = need && (g.power() >= g.need(need.i)*(nov ? .8 : 1) || g.boss);
       siegeOn = siege && Math.hypot(need.x - me.x, need.z - me.z) < 500; let T = null, td = 1e9; for(const s of g.ships){ if(s.side !== 1 || s.dead) continue; const e = Math.hypot(s.x - me.x, s.z - me.z) - (s.r || 0); if(s.still && !(siege && s.port === need.i)) continue; const w = e + (s.base ? 60 : 0) + (s.zone >= S.era ? 900 : 0); if(e < (siege && !s.still ? 210 : s.flee ? 190 : 460) && w < td){ td = w; T = s; } }
