@@ -68,7 +68,7 @@ X.World = (canvasHost, Q) => {
         float inm = step(0., vP.x)*step(0., vP.y)*step(vP.x, uMap.x)*step(vP.y, uMap.y); vec2 du = (vP/uMap*(uCell - 1.) + .5)/uCell; float dep = mix(-14., texture2D(uDep, du).r*16. - 14., inm); float dp = max(0., -dep);
         vec3 L = uSun; float sh = 1.;
         #ifdef USE_SHADOWMAP
-          sh = getShadowMask();
+          sh = getShadowMask(); { vec2 e2 = min(vDirectionalShadowCoord[0].xy, 1. - vDirectionalShadowCoord[0].xy); sh = mix(1., sh, smoothstep(0., .14, min(e2.x, e2.y))*.52); }      // 물은 빛을 머금어 그림자가 옅다
         #endif
         vec2 fu = (vP - uFo.xy)/uFo.z + .5; vec4 ft = vec4(0.); if(fu.x > 0. && fu.y > 0. && fu.x < 1. && fu.y < 1.) ft = texture2D(uFoam, fu); float cloudS = 1. - .3*smoothstep(.42, .7, texture2D(tNoise, vP*.00045 + uTime*.0009).r)*(1. - uCl*.6); sh *= 1. - ft.g*.55; float sl = sh*cloudS;
         vec3 sunC = uSunC, amb = (uZen*.55 + uHor*.45)*uAmb;
@@ -82,9 +82,11 @@ X.World = (canvasHost, Q) => {
         vec3 H = normalize(V + L); float nh = max(dot(N, H), 0.), a2 = rough*rough*rough*rough + .00002*D; a2 = max(a2, .00035); float dn = nh*nh*(a2 - 1.) + 1.; float spec = a2/(3.14159*dn*dn)*(.02 + .98*pow(1. - max(dot(V, H), 0.), 5.))*max(dot(N, L), 0.)*.75; spec = min(spec, 14.)*(1. - smoothstep(.55, 1.05, uCl)*.92);
         vec3 c = mix(body, rc, F) + sunC*spec*sl;
         float cell = texture2D(tNoise, vP*.052 + n1*.05).b*.55 + texture2D(tNoise, vP*.13 + uTime*.004).b*.3 + texture2D(tNoise, vP*.031).g*.25; float bub = texture2D(tNoise, vP*.31).b;
-        float wc = smoothstep(.9 - .14*uAmp, 1.22, crest*.62 + (n1.x + n3.y)*.5 + texture2D(tNoise, vP*.013 - uTime*.004).r*.95 + (gs - .5)*.25)*smoothstep(.45, 1.1, uAmp)*(.35 + .65*midd);
+        /* 흰 물결: 바람에 가로로 짧게 늘어진 줄. 크기가 다른 무늬를 비틀어 겹쳐 되풀이가 보이지 않게 한다 */
+        vec2 wd = normalize(wA[0].xy + wA[1].xy*.5), wp = vec2(dot(vP, wd) - uTime*1.5, dot(vP, vec2(-wd.y, wd.x))) + (texture2D(tNoise, vP*.0057).rg - .5)*24.; float br = texture2D(tNoise, wp*vec2(.047, .019)).r, sel = texture2D(tNoise, vec2(vP.x*.8 - vP.y*.6, vP.x*.6 + vP.y*.8)*.0033 + uTime*.0009).r*.55 + texture2D(tNoise, vP.yx*.0137 - uTime*.002).r*.45, st = texture2D(tNoise, wp*vec2(.19, .06)).g, cs = sin(dot(vP, wA[0].xy)*wA[0].z - uTime*wA[0].w)*.6 + sin(dot(vP, wA[1].xy)*wA[1].z - uTime*wA[1].w)*.4;
+        float wA1 = .09*min(uAmp, 1.25), wc = smoothstep(.925 - wA1, 1.08 - wA1, br*.66 + sel*.55 + cs*.05 + (gs - .5)*.14 + (st - .5)*.16)*smoothstep(.45, 1.1, uAmp)*(.35 + .65*midd);
         float lap = sin(dp*2.1 + uTime*1.15 + texture2D(tNoise, vP*.01).r*9.)*.5 + .5; float shf = inm*(smoothstep(1.9, .1, dp)*.75 + smoothstep(.55, 1., lap)*smoothstep(5., .8, dp)*.6);
-        float w = clamp(ft.r*1.15, 0., 1.), fm = max(w, max(wc*.62, shf)); float lace = smoothstep(1. - fm*1.05, 1.32 - fm*.72, cell*.92 + .06); float f = clamp(lace*(.55 + .5*bub) + smoothstep(.8, 1.05, w)*.26, 0., 1.)*smoothstep(0., .12, fm);
+        float w = clamp(ft.r*1.15, 0., 1.), fm = max(w, shf); float lace = smoothstep(1. - fm*1.05, 1.32 - fm*.72, cell*.92 + .06); float f = clamp(lace*(.55 + .5*bub) + smoothstep(.8, 1.05, w)*.26, 0., 1.)*smoothstep(0., .12, fm); f = max(f, wc*(.34 + .6*smoothstep(.3, .68, texture2D(tNoise, vP*.115 + n1*.05).g*.6 + st*.4)));
         c += (uShal*.5 + .05)*w*.22*light; c = mix(c, (vec3(.93, .96, .98)*(amb*.62 + sunC*max(L.y + .12, .12)*.34*sl)), f*.9);
         if(uRain > 0.) { vec2 rp = vP*.55; vec2 id = floor(rp); vec2 fr = fract(rp) - .5; float rn = fract(sin(dot(id, vec2(12.9898, 78.233)))*43758.5453); float ag = fract(uTime*1.6 + rn*7.); float rg = smoothstep(.05, 0., abs(length(fr) - ag*.42))*(1. - ag); c += rg*uRain*.1*near*amb; }
         float fg = 1. - exp(-uFogD*uFogD*D*D*1.05 - uFogD*D*.12); vec3 fc = skyBase(normalize(vec3(-V.x, .02, -V.z))); c = mix(c, fc, clamp(fg + smoothstep(3200., 8600., D), 0., 1.)); gl_FragColor = vec4(c, 1.);

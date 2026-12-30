@@ -18,7 +18,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 #stat .r{display:flex;justify-content:space-between;align-items:baseline;gap:10px;white-space:nowrap}#cash{font:400 30px/1.1 var(--disp);color:#f6e3b4}#cash small{font:500 13px "Noto Sans KR",sans-serif;color:var(--mute);margin-left:4px}#inc{color:var(--go);font-size:13px}
 .bar{height:12px;background:rgba(0,0,0,.45);border-radius:2px;overflow:hidden;position:relative;margin-top:8px}.bar i{display:block;height:100%;width:100%;transform-origin:0 50%;background:var(--go)}#hp i{background:linear-gradient(#5fc7b0,#3c9683)}#hp.low i{background:linear-gradient(#ee7a62,#c0402c)}#xp{height:4px;margin-top:5px}#xp i{background:var(--brass)}
 #hp{height:20px}#hpt{position:absolute;inset:0;font-size:13px;line-height:20px;text-align:center;font-weight:700;text-shadow:0 1px 3px rgba(0,0,0,.85)}#pow{font-size:13px;color:var(--mute)}#pow b{color:var(--ink);font-size:16px}
-#goal{position:absolute;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);padding:7px 18px 8px;text-align:center;max-width:min(420px,calc(100vw - 620px));min-width:220px}#goal b{display:block;font:400 18px/1.25 var(--disp)}#goal span{font-size:12.5px;color:var(--mute)}#goal em{display:none;font-style:normal;font-size:12.5px;font-weight:700;color:#f6e3b4;margin-left:10px}#goal.go em{display:inline}#goal.run{border-color:var(--brass)}
+#goal{position:absolute;left:50%;top:calc(12px + env(safe-area-inset-top));transform:translateX(-50%);padding:7px 18px 8px;text-align:center;max-width:min(420px,calc(100vw - 620px));min-width:220px}#goal b{display:block;font:400 18px/1.25 var(--disp)}#goal span{font-size:12.5px;color:var(--mute)}#goal em{display:none;font-style:normal;font-size:12.5px;font-weight:700;color:#f6e3b4;margin-left:10px}#goal.go em{display:inline}#goal.run{border-color:var(--brass)}#gb{position:absolute;left:0;right:0;bottom:0;height:5px;background:rgba(0,0,0,.45);overflow:hidden;border-radius:0 0 5px 5px}#gb[hidden]{display:none}#gb u{display:block;height:100%;background:#e2573d;transform-origin:left;transition:transform .2s}
 #mini{position:absolute;right:14px;top:calc(12px + env(safe-area-inset-top));padding:4px;line-height:0}#mini canvas{width:196px;height:128px;border-radius:3px;display:block}
 #btns{position:absolute;right:14px;top:calc(156px + env(safe-area-inset-top));display:flex;gap:6px}#btns button{width:44px;height:36px;font-size:12px;font-weight:700}#btns button[aria-pressed=false]{color:var(--mute);text-decoration:line-through}
 #arms{position:absolute;left:50%;bottom:calc(14px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;gap:4px}#arms div{width:44px;height:40px;position:relative;overflow:hidden;font-size:12px;line-height:1.15;text-align:center;padding-top:5px;font-weight:700}#arms div small{display:block;font-weight:500;color:var(--mute);font-size:11px}#arms div i{position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--brass);transform-origin:0 50%}#arms div.e{opacity:.5}
@@ -56,7 +56,7 @@ body.shop #note,body.shop #goal,body.shop #mini,body.shop #btns,body.shop #arms,
 <div id="stage"></div><canvas id="ovl"></canvas><div id="dots"></div>
 <div id="hud" hidden>
   <div id="stat" class="card"><div class="r"><span><span id="cash"></span> <span id="inc"></span></span><span id="pow"></span></div><div id="hp" class="bar"><i></i><b id="hpt"></b></div><div id="xp" class="bar"><i></i></div></div>
-  <button id="goal" class="card"><b></b><span></span><em></em></button>
+  <button id="goal" class="card"><b></b><span></span><em></em><i id="gb" hidden><u></u></i></button>
   <button id="mini" class="card" aria-label="지도 크게 보기"><canvas width="392" height="256"></canvas></button>
   <div id="btns"><button id="bPause" class="card">메뉴</button><button id="bS" class="card">소리</button><button id="bM" class="card">음악</button></div>
   <div id="arms"></div>
@@ -75,17 +75,17 @@ body.shop #note,body.shop #goal,body.shop #mini,body.shop #btns,body.shop #arms,
   <div class="lab">화질</div><div class="seg"><button data-q="low">낮음</button><button data-q="mid">보통</button><button data-q="high">높음</button></div>
   <div id="keys"><span class="pc">바다를 누르거나 WASD로 움직입니다. 스페이스는 전속 전진, E는 강화, 휠은 확대, 오른쪽 버튼으로 끌면 시점이 돌아갑니다.<br></span><span class="mo">화면을 끄는 쪽으로 배가 갑니다. 두 손가락으로 확대하고 돌립니다.<br></span>무기는 알아서 겨누고 쏩니다. 배를 어디에 두느냐가 실력입니다.</div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-<script src="js/defs.js?v=35"></script>
-<script src="js/map.js?v=35"></script>
-<script src="js/sim.js?v=35"></script>
-<script src="js/kit.js?v=35"></script>
-<script src="js/ships.js?v=35"></script>
-<script src="js/port.js?v=35"></script>
-<script src="js/sea.js?v=35"></script>
-<script src="js/fx.js?v=35"></script>
-<script src="js/audio.js?v=35"></script>
-<script src="js/life.js?v=35"></script>
-<script src="js/view.js?v=35"></script>
-<script src="js/game.js?v=35"></script>
+<script src="js/defs.js?v=44"></script>
+<script src="js/map.js?v=44"></script>
+<script src="js/sim.js?v=44"></script>
+<script src="js/kit.js?v=44"></script>
+<script src="js/ships.js?v=44"></script>
+<script src="js/port.js?v=44"></script>
+<script src="js/sea.js?v=44"></script>
+<script src="js/fx.js?v=44"></script>
+<script src="js/audio.js?v=44"></script>
+<script src="js/life.js?v=44"></script>
+<script src="js/view.js?v=44"></script>
+<script src="js/game.js?v=44"></script>
 </body>
 </html>
