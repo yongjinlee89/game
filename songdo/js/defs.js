@@ -71,6 +71,16 @@ Z.EVENTS = [
   {t:'재료값 폭등', i:'📈', s:'배추와 커피콩 값이 뛰었습니다.', if:G => G.shops.length > 1, o:[{t:'미리 쟁여 둔다', c:.008, f:() => '값이 오르기 전에 확보했습니다'}, {t:'버틴다', f:G => { G.fx.shop = [.9, 3]; return '석 달 동안 가게 매출이 10% 줄어듭니다'; }}]},
   {t:'구청의 상권 지원', i:'🏛️', s:'골목 상권 지원금 대상에 뽑혔습니다.', if:G => G.shops.length, o:[{t:'지원금을 받는다', f:(G, h) => { const v = h.cost(.02); G.cash += v; return `지원금 ${h.won(v)}`; }}, {t:'거리 행사에 쓴다', f:G => { G.fx.shop = [1.2, 4]; return '넉 달 동안 모든 가게 손님 20% 증가'; }}]},
 ];
+/* 그달의 날씨: s 철(봄 여름 가을 겨울)마다 나올 무게, d 보통 가게 손님, k 업종별 손님 */
+Z.WX = [{n:'평범한 날씨', i:'⛅', s:[4, 3, 4, 4], d:1, k:{}},
+  {n:'화창한 날씨', i:'☀️', s:[3, 1, 3, 1], d:1.05, k:{cart:1.25, conv:1, chicken:.96, academy:1, duty:1.1}},
+  {n:'비 오는 날 많음', i:'🌧️', s:[1.2, 3, 1.2, 0], d:.88, k:{cart:.5, chicken:1.18, conv:.97, academy:1, mart:1.05, duty:.82}},
+  {n:'폭염', i:'🥵', s:[0, 2.4, 0, 0], d:.94, k:{cart:.55, cafe:1.2, conv:1.12, academy:1, bbq:.88, mart:1.05}},
+  {n:'미세먼지', i:'😷', s:[2, 0, .6, .5], d:.91, k:{cart:.7, chicken:1.1, conv:1, academy:1, gym:1.1}},
+  {n:'한파', i:'🥶', s:[0, 0, 0, 2.4], d:.9, k:{cart:.85, bunsik:1.06, chicken:1.14, conv:1, academy:1, duty:.86}},
+  {n:'폭설', i:'❄️', s:[0, 0, 0, 1], d:.8, k:{cart:.6, chicken:1.1, conv:1.05, academy:.97}}];
+/* 달력: 달마다 붐비는 업종이 다르다 */
+Z.CAL = {1:{n:'새해 결심', k:{gym:1.3, academy:1.08, bbq:.93}}, 2:{n:'설 연휴', k:{mart:1.25, duty:1.2, academy:.92, bunsik:.88, salon:1.08}}, 3:{n:'개학', k:{bunsik:1.2, academy:1.15, cafe:1.06, conv:1.05}}, 4:{n:'벚꽃 나들이', k:{cart:1.25, cafe:1.1, chicken:1.08}}, 5:{n:'가정의 달', k:{bbq:1.18, bakery:1.15, duty:1.12, cart:1.1, gym:.92}}, 6:{n:'비수기', d:.94, k:{conv:1, academy:1}}, 7:{n:'방학 시작', k:{bunsik:.85, cafe:1.06, chicken:1.12, academy:1.08}}, 8:{n:'휴가철', k:{duty:1.25, cart:1.15, bar:1.08, bbq:.88, academy:.88, salon:.92, gym:.88}}, 9:{n:'추석', k:{mart:1.3, duty:1.15, bakery:1.08, academy:.94, bunsik:.92}}, 10:{n:'가을 축제', k:{cart:1.25, bar:1.15, chicken:1.08, cafe:1.05}}, 11:{n:'수능과 비수기', d:.95, k:{academy:1.15, bakery:1.15, conv:1.03}}, 12:{n:'연말 모임', k:{bar:1.28, bbq:1.25, bakery:1.28, cafe:1.06, gym:.82, academy:.95}}};
 /* 난이도: k 손님, ir 금리 */
 Z.DIFF = [{n:'여유', d:'5,000만으로 시작, 손님이 조금 더 온다', start:5000, k:1.1, ir:-.0006}, {n:'현실', d:'3,000만으로 시작', start:3000, k:1, ir:0}, {n:'불황', d:'2,500만으로 시작, 손님이 줄고 금리가 높다', start:2500, k:.94, ir:.0012}];
 /* 점장 성격: 면접을 보거나 몇 달 일해 봐야 안다 */
