@@ -1,6 +1,6 @@
 # 오락실
 
-만든 게임을 한 화면에서 고르는 첫 화면과, 좀비 전략 게임 **송비**, 경영 게임 **송도 재벌**이 들어 있습니다.
+만든 게임을 한 화면에서 고르는 첫 화면과, 좀비 전략 게임 **송비**, 경영 게임 **송도 재벌**, 해전 게임 **한 척**이 들어 있습니다.
 
 ## 실행
 
@@ -10,7 +10,7 @@
 node server.js     # http://localhost:7890
 ```
 
-- **송비**(`songbi/`)와 **송도 재벌**(`songdo/`)은 이 저장소 안에 있어 바로 열립니다.
+- **송비**(`songbi/`), **송도 재벌**(`songdo/`), **한 척**(`ship/`)은 이 저장소 안에 있어 바로 열립니다.
 - **삼국지, 패권, 디팬스, 경제게임, 달무티**는 각자 저장소가 따로 있습니다. 이 폴더 옆에 `sam`, `패권`, `디팬스`, `컴퍼니`, `달무티` 폴더가 있고 `npm install`이 되어 있으면, 카드를 누를 때 그 게임 서버를 자동으로 켭니다.
 - 폴더가 없으면 인터넷에 배포된 주소로 이동합니다.
 
@@ -31,4 +31,13 @@ node server.js     # http://localhost:7890
 - 숫자와 글은 `songdo/js/defs.js`, 돈 계산은 `songdo/js/sim.js`(화면 없이 node로도 돌아감)에 있습니다.
 - 지도 엔진은 `songbi/map.js`를 같이 씁니다. 지도 데이터 `songdo/songdo-data.js`는 송도 전체이고 `songbi/tools/build-map.js`가 함께 만듭니다.
 - 점검: `node songdo/tools/check.js`(공짜 돈이 생기는지), `node songdo/tools/bot.js 8`(성향별 자동 플레이), `node songdo/tools/tune.js`(업종별 자리 수익), `node songdo/tools/day.js 카페`(달, 날씨, 시간대별 손님과 이익)
+- 주소에 `?slot=이름`을 붙이면 저장 칸을 따로 씁니다.
+
+## 한 척
+
+- 배 한 척으로 다섯 바다를 도는 해전입니다. 조종은 이동만 하고, 무기는 알아서 장전하고 쏩니다.
+- 숫자와 글은 `ship/js/defs.js`, 규칙은 `ship/js/sim.js`(화면 없이 node로도 돌아감), 지도는 `ship/js/map.js`에 있습니다.
+- 모양과 그림은 모두 코드로 만듭니다. 배와 무기 `ships.js`, 항구 `port.js`, 바다·하늘·섬 `sea.js`, 연기와 불꽃 `fx.js`입니다.
+- 점검: `node ship/tools/bot.js 3 mix 60`(판수, 전략, 분), 여러 전략을 한꺼번에 돌리려면 `sh ship/tools/runs.sh 50 1 "mix 1" "near 1"`. `ship/tools/try.js`는 브라우저에서 화면까지 함께 돌려 보는 도구입니다.
+- 스크립트를 고치면 `ship/index.html`의 `?v=` 숫자를 올립니다.
 - 주소에 `?slot=이름`을 붙이면 저장 칸을 따로 씁니다.
