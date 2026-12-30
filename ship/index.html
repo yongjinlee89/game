@@ -37,7 +37,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 #dots button{position:absolute;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:rgba(9,20,28,.6);border:1.5px solid var(--brass);font-weight:700;pointer-events:auto;font-size:12.5px;padding:0}#dots button[aria-pressed=true]{width:36px;height:36px;margin:-18px 0 0 -18px;font-size:15px;z-index:2}#dots button.e{border-style:dashed;color:#f6e3b4}#dots button[aria-pressed=true]{background:var(--brass);color:#1b1408}
 .pan{position:absolute;inset:0;background:rgba(5,13,19,.62);display:flex;align-items:center;justify-content:center;padding:16px;overflow:auto}.box{width:min(760px,100%);margin:auto;padding:24px 26px}.box h2{font:400 32px/1.2 var(--disp);margin:0 0 4px}.box p{margin:0 0 16px;color:var(--mute)}
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.cards button{background:var(--pan2);border:1px solid var(--line);border-radius:6px;padding:18px 16px;text-align:left;min-height:150px;display:flex;flex-direction:column;gap:6px}.cards button:hover{background:rgba(217,181,106,.16)}.cards b{font:400 22px/1.2 var(--disp);color:#f6e3b4}.cards em{margin-top:auto;font-style:normal;color:var(--mute);font-size:13px}
-#map .box{width:min(1080px,100%);padding:14px}#map canvas{width:100%;display:block;border-radius:4px;touch-action:none}#map .r{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}#map .r h2{font-size:24px}#map .r span{color:var(--mute);font-size:13.5px}
+#map .box{width:min(1080px,100%);padding:14px}#map canvas{width:100%;display:block;border-radius:4px;touch-action:none}#map .r{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:10px}#map .r h2{font-size:24px;white-space:nowrap}#map .r span{color:var(--mute);font-size:13.5px}
 .nums{display:grid;grid-template-columns:auto auto;gap:4px 24px;margin:0 0 18px;width:max-content}.nums span{color:var(--mute)}
 #menu{background:linear-gradient(90deg,rgba(5,14,21,.82) 0,rgba(5,14,21,.45) 45%,transparent 75%);justify-content:flex-start;padding:clamp(20px,6vw,90px)}#menu .in{width:min(420px,100%);margin:auto 0}#menu a{color:var(--ink);text-underline-offset:4px;font-size:14px}#menu h1{font:400 clamp(72px,13vw,132px)/1 var(--disp);margin:18px 0 10px;letter-spacing:-.02em}#menu .sub{font-size:17px;margin:0 0 24px;color:#d5dedf}#menu .b{width:100%;min-height:54px;font-size:17px;margin-bottom:8px}
 .seg{display:flex;background:rgba(0,0,0,.35);border-radius:5px;padding:3px;margin:6px 0 4px}.seg button{flex:1;min-height:42px;border-radius:4px;font-weight:700;font-size:14px;color:var(--mute)}.seg button[aria-pressed=true]{background:var(--pan2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}.lab{font-size:13px;color:var(--mute);margin-top:12px}#dd{font-size:13px;color:var(--mute);min-height:20px}#err{color:#ffb3a2;font-size:14px}
@@ -46,7 +46,7 @@ button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-
 body.shop #note,body.shop #goal,body.shop #mini,body.shop #btns,body.shop #arms,body.shop #boost,body.shop #up,body.shop #perk{display:none}
 @media(max-width:1000px){#goal{max-width:calc(100vw - 530px)}}
 @media(max-width:820px){#stat{left:8px;top:calc(8px + env(safe-area-inset-top));width:calc(100vw - 150px);min-width:0;max-width:260px;padding:6px 11px 9px;height:80px}#cash{font-size:23px}#cash small{display:none}#stat .r{gap:6px}#inc{font-size:12px}#pow{display:none}.bar{margin-top:5px}#mini{right:8px;top:calc(8px + env(safe-area-inset-top));padding:3px}#mini canvas{width:122px;height:80px}#btns{right:8px;top:calc(104px + env(safe-area-inset-top))}#btns button{width:38px;height:34px;font-size:11.5px}#goal{left:8px;right:142px;transform:none;top:calc(104px + env(safe-area-inset-top));max-width:none;min-width:0;padding:5px 11px;text-align:left;height:50px;overflow:hidden}#goal b{font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#goal span{font-size:12px;white-space:nowrap}#goal em{font-size:12px;margin-left:6px}
-#note{top:calc(162px + env(safe-area-inset-top))}#note div{font-size:13px}#note div.big{font-size:20px}#arms{left:8px;right:106px;transform:none;flex-wrap:wrap;gap:3px}#arms div{width:38px;height:36px;font-size:11.5px;padding-top:3px}#arms div small{font-size:10.5px}#boost{right:12px;bottom:calc(14px + env(safe-area-inset-bottom))}#up{left:auto;right:12px;bottom:calc(102px + env(safe-area-inset-bottom));min-width:78px;height:50px;padding:0 8px;font-size:18px}#up small{font-size:11px}#perk{left:auto;right:12px;bottom:calc(160px + env(safe-area-inset-bottom));height:46px;padding:0 13px}
+#note{top:calc(162px + env(safe-area-inset-top))}#note div{font-size:13px}#note div.big{font-size:20px}#arms{left:8px;right:106px;transform:none;display:grid;grid-template-columns:repeat(7,minmax(0,38px));align-content:end;gap:3px}#arms div{width:auto;height:36px;font-size:11.5px;padding-top:3px}#arms div small{font-size:10.5px}#boost{right:12px;bottom:calc(14px + env(safe-area-inset-bottom))}#up{left:auto;right:12px;bottom:calc(102px + env(safe-area-inset-bottom));min-width:78px;height:50px;padding:0 8px;font-size:18px}#up small{font-size:11px}#perk{left:auto;right:12px;bottom:calc(160px + env(safe-area-inset-bottom));height:46px;padding:0 13px}
 #panel{left:0;right:0;top:auto;bottom:0;width:auto;height:54dvh;border-radius:12px 12px 0 0;padding-bottom:env(safe-area-inset-bottom)}#panel header{padding:9px 14px 8px}#panel header h2{font-size:20px}#tabs button{height:42px}.cards{grid-template-columns:1fr}.cards button{min-height:0;padding:12px 14px;gap:2px}.cards em{margin-top:2px}.box{padding:18px 16px}.box h2{font-size:26px}#map .box{padding:8px}#menu{background:linear-gradient(0deg,rgba(5,14,21,.9) 0,rgba(5,14,21,.55) 60%,rgba(5,14,21,.2) 100%)}#menu h1{margin:8px 0 6px}#keys .pc{display:none}#keys .mo{display:inline}}
 @media(max-height:480px) and (orientation:landscape){#panel{left:auto;right:0;top:0;bottom:0;height:auto;width:350px;border-radius:0}#goal{max-width:260px}#note{top:66px}#menu h1{font-size:56px;margin:4px 0}#menu .sub,#keys{display:none}#menu{align-items:flex-start}}
 @media(prefers-reduced-motion:reduce){#note div{animation:none}}
@@ -69,23 +69,23 @@ body.shop #note,body.shop #goal,body.shop #mini,body.shop #btns,body.shop #arms,
 <div id="panel" class="card" hidden><header><div><h2></h2><p></p></div><b></b></header><div id="tabs"><button data-t="gun">무기</button><button data-t="hull">선체</button><button data-t="port">항구</button></div><div id="body"></div><footer><button class="b w" id="out">계속 항해하기</button></footer></div>
 <div id="map" class="pan" hidden><div class="box card"><div class="r"><h2>해도</h2><span>가고 싶은 곳을 누르면 그쪽으로 항해합니다</span><button class="b alt" id="mapX">닫기</button></div><canvas></canvas></div></div>
 <div id="ev" class="pan" hidden><div class="box card"></div></div>
-<div id="menu" class="pan"><div class="in"><a href="../">다른 게임 고르기</a><h1>한 척</h1><p class="sub">돛단배 한 척으로 바다에 나가 싸우고, 번 돈으로 선체를 키우고 무기를 더 답니다. 바다 다섯 곳을 지나면 배는 전함이 됩니다.</p>
+<div id="menu" class="pan"><div class="in"><a href="../">다른 게임 고르기</a><h1>한 척</h1><p class="sub">돛단배 한 척으로 바다에 나가 싸우고, 번 돈으로 선체를 키우고 무기를 더 답니다. 바다 여덟 곳, 스물네 단계를 지나면 배는 대양의 왕이 됩니다.</p>
   <button class="b" id="cont" hidden></button><button class="b" id="new">출항하기</button><p id="err"></p>
   <div class="lab">난이도</div><div class="seg"><button data-d="0">쉬움</button><button data-d="1">보통</button><button data-d="2">어려움</button></div><div id="dd"></div>
   <div class="lab">화질</div><div class="seg"><button data-q="low">낮음</button><button data-q="mid">보통</button><button data-q="high">높음</button></div>
   <div id="keys"><span class="pc">바다를 누르거나 WASD로 움직입니다. 스페이스는 전속 전진, E는 강화, 휠은 확대, 오른쪽 버튼으로 끌면 시점이 돌아갑니다.<br></span><span class="mo">화면을 끄는 쪽으로 배가 갑니다. 두 손가락으로 확대하고 돌립니다.<br></span>무기는 알아서 겨누고 쏩니다. 배를 어디에 두느냐가 실력입니다.</div></div></div>
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script>
-<script src="js/defs.js?v=44"></script>
-<script src="js/map.js?v=44"></script>
-<script src="js/sim.js?v=44"></script>
-<script src="js/kit.js?v=44"></script>
-<script src="js/ships.js?v=44"></script>
-<script src="js/port.js?v=44"></script>
-<script src="js/sea.js?v=44"></script>
-<script src="js/fx.js?v=44"></script>
-<script src="js/audio.js?v=44"></script>
-<script src="js/life.js?v=44"></script>
-<script src="js/view.js?v=44"></script>
-<script src="js/game.js?v=44"></script>
+<script src="js/defs.js?v=50"></script>
+<script src="js/map.js?v=50"></script>
+<script src="js/sim.js?v=50"></script>
+<script src="js/kit.js?v=50"></script>
+<script src="js/ships.js?v=50"></script>
+<script src="js/port.js?v=50"></script>
+<script src="js/sea.js?v=50"></script>
+<script src="js/fx.js?v=50"></script>
+<script src="js/audio.js?v=50"></script>
+<script src="js/life.js?v=50"></script>
+<script src="js/view.js?v=50"></script>
+<script src="js/game.js?v=50"></script>
 </body>
 </html>
