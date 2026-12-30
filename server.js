@@ -16,7 +16,7 @@ async function launch(g){
   if(!g.proc){ const p = g.proc = spawn(process.execPath, ['-r', path.join(ROOT, 'child.js'), g.main], {cwd:where(g), env:{...process.env, PORT:String(g.port)}, stdio:['pipe', 'ignore', 'ignore'], windowsHide:true}); p.on('exit', () => { g.proc = null; }); p.on('error', () => { g.proc = null; }); }
   for(let i=0;i<40;i++){ await new Promise(r => setTimeout(r, 250)); if(await ping(g)) return true; if(!g.proc) return false; } return false; }
 const TYPE = {'.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json', '.jpg':'image/jpeg', '.png':'image/png', '.svg':'image/svg+xml'};
-const OPEN = /^\/(index\.html|hub\/[\w.-]+|(songbi|songdo|ship)\/.*)?$/;      // 이 밖의 파일은 보여 주지 않는다
+const OPEN = /^\/(index\.html|hub\/[\w.-]+|(songbi|songdo|ship|wing)\/.*)?$/;      // 이 밖의 파일은 보여 주지 않는다
 http.createServer(async (q, r) => {
   const send = (c, b, t = 'text/plain; charset=utf-8', h = {}) => { r.writeHead(c, {'Content-Type':t, 'Cache-Control':'no-cache', ...h}); r.end(b); }, json = (c, o) => send(c, JSON.stringify(o), TYPE['.json']);
   let u; try { u = path.posix.normalize(decodeURIComponent(q.url.split('?')[0])); } catch(e){ return send(400, '잘못된 주소'); }
@@ -24,7 +24,7 @@ http.createServer(async (q, r) => {
   if(u === '/api/games') return json(200, Object.fromEntries(Object.entries(GAMES).map(([k, g]) => [k, ready(g)])));
   const m = /^\/api\/launch\/(\w+)$/.exec(u);
   if(m){ const g = Object.hasOwn(GAMES, m[1]) && GAMES[m[1]]; if(q.method !== 'POST' || !q.headers['x-hub'] || !/^(localhost|127\.0\.0\.1)(:\d+)?$/.test(q.headers.host || '')) return json(403, {ok:false}); if(!g || !ready(g)) return json(404, {ok:false}); const ok = await launch(g); return json(ok ? 200 : 500, {ok, url:`http://localhost:${g.port}/`}); }
-  if(u === '/songbi' || u === '/songdo' || u === '/ship') return send(301, '', undefined, {Location:u + '/'});
+  if(u === '/songbi' || u === '/songdo' || u === '/ship' || u === '/wing') return send(301, '', undefined, {Location:u + '/'});
   if(!OPEN.test(u) || u.includes('/.') || u.includes('\\')) return send(404, '없는 주소입니다');
   const f = path.join(ROOT, u.endsWith('/') ? u + 'index.html' : u); if(!f.startsWith(ROOT + path.sep)) return send(404, '없는 주소입니다');
   fs.readFile(f, (e, b) => e ? send(404, '없는 주소입니다') : send(200, b, TYPE[path.extname(f)] || 'application/octet-stream'));

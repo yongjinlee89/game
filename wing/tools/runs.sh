@@ -1,0 +1,3 @@
+#!/bin/sh
+# 여러 판을 한꺼번에: sh tools/runs.sh "난이도 솜씨 씨앗" ...
+cd "$(dirname "$0")/.."; for a in "$@"; do node tools/bot.js $a 2>&1 | cut -c1-1500 & done; wait
