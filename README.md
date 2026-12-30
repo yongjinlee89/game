@@ -30,5 +30,5 @@ node server.js     # http://localhost:7890
 
 - 숫자와 글은 `songdo/js/defs.js`, 돈 계산은 `songdo/js/sim.js`(화면 없이 node로도 돌아감)에 있습니다.
 - 지도 엔진은 `songbi/map.js`를 같이 씁니다. 지도 데이터 `songdo/songdo-data.js`는 송도 전체이고 `songbi/tools/build-map.js`가 함께 만듭니다.
-- 점검: `node songdo/tools/check.js`(공짜 돈이 생기는지), `node songdo/tools/bot.js 8`(성향별 자동 플레이), `node songdo/tools/tune.js`(업종별 자리 수익)
+- 점검: `node songdo/tools/check.js`(공짜 돈이 생기는지), `node songdo/tools/bot.js 8`(성향별 자동 플레이), `node songdo/tools/tune.js`(업종별 자리 수익), `node songdo/tools/day.js 카페`(달, 날씨, 시간대별 손님과 이익)
 - 주소에 `?slot=이름`을 붙이면 저장 칸을 따로 씁니다.
